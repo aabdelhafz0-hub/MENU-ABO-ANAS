@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مطعم أبو أنس السوري - أهلاً بكم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #12100e;
+            color: #f3f0ea;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-card {
+            background-color: #1c1815;
+            border: 1px solid #2e2620;
+            border-radius: 16px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-card:active {
+            transform: scale(0.99);
+        }
+
+        .menu-card.active-card {
+            border-color: #d97706;
+            background-color: #241d17;
+        }
+
+        .badge-handcrafted {
+            background-color: #b45309;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .btn-warm {
+            background-color: #d97706;
+            color: #ffffff;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-warm:hover {
+            background-color: #b45309;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="pb-32" onload="initMenu()">
+
+    <div id="toast-notification" class="fixed top-6 right-1/2 translate-x-1/2 z-50 bg-amber-700 text-amber-100 font-bold text-xs px-4 py-2 rounded-xl shadow-lg hidden items-center gap-2">
+        <span>أضفنا الوجبة لسلتك 👍</span>
+    </div>
+
+    <header class="bg-[#181411] border-b border-[#2e2620] sticky top-0 z-40 shadow-md">
+        <div class="bg-amber-950/60 text-amber-200/90 text-[11px] py-1 px-4 text-center border-b border-amber-900/30 font-bold">
+            بنرحب بيكم دايماً.. جاهزين لاستقبال طلباتكم من الآن 🌿
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 py-4 text-center">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-400">
+                مطعم أبو أنس السوري
+            </h1>
+            <p class="text-xs text-stone-400 mt-1">الأكل السوري على أصوله وبنفس طيبة</p>
+            
+            <div class="mt-3 flex justify-center items-center gap-3 text-xs text-stone-300">
+                <a href="tel:01099971599" class="bg-[#241d17] border border-[#3b2f25] px-3 py-1 rounded-lg hover:border-amber-600 transition-colors">
+                    📞 للتواصل المباشر: 01099971599
+                </a>
+            </div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto px-4 py-2 bg-[#12100e] no-scrollbar border-t border-[#2e2620] text-xs font-bold whitespace-nowrap">
+            <a href="#sec-mashwiyt" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🔥 المشويات</a>
+            <a href="#sec-crepe-chicken" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍗 كريب فراخ</a>
+            <a href="#sec-crepe-meat" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥩 كريب لحوم</a>
+            <a href="#sec-syrian" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥙 الساندوتشات</a>
+            <a href="#sec-meals" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍱 الوجبات</a>
+            <a href="#sec-hawawshi" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🫓 الحواوشي</a>
+            <a href="#sec-extras" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍟 الإضافات</a>
+            <a href="#sec-drinks" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥤 المشروبات</a>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 pt-5 space-y-7">
+
+        <div>
+            <input type="text" id="search-input" onkeyup="filterMenu()" placeholder="عن إيه بتدور؟ (شاورما، كريب، كفتة...)" 
+                class="w-full bg-[#1c1815] text-stone-200 placeholder-stone-500 px-4 py-2.5 rounded-xl border border-[#2e2620] focus:outline-none focus:border-amber-600 text-xs sm:text-sm font-semibold transition-colors">
+        </div>
+
+        <section id="sec-mashwiyt">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مشويات على الفحم</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mashwiyt-container"></div>
+        </section>
+
+        <section id="sec-crepe-chicken">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">كريب الدجاج</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="crepe-chicken-container"></div>
+        </section>
+
+        <section id="sec-crepe-meat">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">كريب اللحوم</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="crepe-meat-container"></div>
+        </section>
+
+        <section id="sec-syrian">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">ساندوتشات سورية</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="syrian-container"></div>
+        </section>
+
+        <section id="sec-meals">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">وجبات وبوكسات</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="meals-container"></div>
+        </section>
+
+        <section id="sec-hawawshi">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">حواوشي بلدي</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="hawawshi-container"></div>
+        </section>
+
+        <section id="sec-extras">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مقبلات وصوصات</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="extras-container"></div>
+        </section>
+
+        <section id="sec-drinks">
+            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مشروبات</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="drinks-container"></div>
+        </section>
+
+        <footer class="pt-6 pb-2 text-center text-xs text-stone-500 border-t border-[#2e2620]">
+            <p>مطعم أبو أنس السوري - نتمنى لكم وجبة شهية 🍽️</p>
+            <p class="mt-1 text-[11px]">تصميم وتطوير: <a href="https://api.whatsapp.com/send?phone=201070131431" target="_blank" class="text-stone-400 underline hover:text-amber-400">أحمد عبد الحافظ</a></p>
+        </footer>
+    </main>
+
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-md mx-auto hidden">
+        <button onclick="toggleModal(true)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-xl flex justify-between items-center transition-all">
+            <div class="flex items-center gap-2">
+                <span id="floating-cart-count" class="bg-amber-900 text-amber-200 text-xs px-2 py-0.5 rounded-md">0</span>
+                <span class="text-xs">سلة الطلبات</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="floating-total-price" class="text-sm">0 ج.م</span>
+                <span class="text-xs bg-amber-800/80 px-2.5 py-1 rounded-lg">إكمال الطلب 👈</span>
+            </div>
+        </button>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden justify-center items-end sm:items-center p-0 sm:p-4">
+        <div class="bg-[#181411] border border-[#2e2620] w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto relative shadow-2xl">
+            
+            <button onclick="toggleModal(false)" class="absolute top-3 left-3 text-stone-400 hover:text-stone-200 bg-[#241d17] rounded-full w-7 h-7 flex items-center justify-center font-bold text-xs">✕</button>
+
+            <div class="flex justify-between items-center border-b border-[#2e2620] pb-2.5">
+                <h3 class="text-sm font-extrabold text-amber-400">مراجعة الطلب واستكمال البيانات</h3>
+                <button onclick="clearCart()" class="text-[11px] text-rose-400 hover:text-rose-300">مسح السلة</button>
+            </div>
+
+            <div id="cart-items-preview" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar border-b border-[#2e2620] pb-2"></div>
+
+            <div class="space-y-2 text-xs">
+                <div>
+                    <label class="block text-stone-400 mb-1 text-[11px]">اسمك الكريم:</label>
+                    <input type="text" id="cust-name" oninput="saveUserData()" placeholder="أدخل اسمك" 
+                        class="w-full bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-stone-400 mb-1 text-[11px]">منطقة التوصيل:</label>
+                    <select id="cust-zone" onchange="updateTotal()" class="w-full bg-[#241d17] text-amber-400 font-bold px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
+                        <option value="25">📍 داخل المدينة (+25 ج.م)</option>
+                        <option value="30">📍 النهضة (+30 ج.م)</option>
+                        <option value="35">📍 ابني بيتك (+35 ج.م)</option>
+                        <option value="50">📍 بني سويف غرب (+50 ج.م)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-stone-400 mb-1 text-[11px]">العنوان بالتفصيل:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="cust-address" oninput="saveUserData()" placeholder="اسم الشارع، رقم العمارة، الدور..." 
+                            class="flex-1 bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
+                        <button onclick="getLocation()" class="bg-[#241d17] hover:bg-[#2e2620] text-amber-400 font-bold px-3 py-2 rounded-lg text-xs border border-[#3b2f25] shrink-0">
+                            📍 موقعي
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2 pt-1 text-xs">
+                <span class="text-stone-400 block text-[11px]">طريقة الدفع الفضلى:</span>
+                <div class="flex items-center gap-4">
+                    <label class="flex items-center gap-1.5 cursor-pointer text-stone-200">
+                        <input type="radio" name="payment-method" value="كاش عند الاستلام 💵" checked onchange="toggleVodafoneInfo()" class="accent-amber-600">
+                        <span>💵 كاش</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer text-stone-200">
+                        <input type="radio" name="payment-method" value="فودافون كاش / إنستا باي 📱" onchange="toggleVodafoneInfo()" class="accent-amber-600">
+                        <span>📱 فودافون كاش</span>
+                    </label>
+                </div>
+
+                <div id="voda-info-box" class="hidden bg-[#241d17] border border-amber-900/50 p-2.5 rounded-lg text-stone-300 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] text-amber-400">رقم التحويل:</span>
+                        <button onclick="copyVodaNumber()" class="bg-amber-700 hover:bg-amber-800 text-white text-[10px] px-2 py-0.5 rounded">نسخ الرقم</button>
+                    </div>
+                    <div id="voda-number" class="text-xs font-bold text-stone-100 font-mono">01099971599</div>
+                    <p class="text-[10px] text-stone-400">يرجى تحويل المبلغ وإرسال السكرين شوت عبر الواتساب فور إرسال الطلب.</p>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#2e2620] flex justify-between items-center gap-3">
+                <div>
+                    <div class="text-[11px] text-stone-400">
+                        الطلبات: <span id="sub-total">0 ج.م</span> | <span id="shipping-display" class="text-amber-400">+ 25 ج.م توصيل</span>
+                    </div>
+                    <div id="total-price" class="text-base font-extrabold text-emerald-400">25 ج.م</div>
+                </div>
+
+                <button onclick="sendToWhatsApp()" class="btn-warm px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs">
+                    <span>إرسال الطلب للواتساب</span>
+                    <span>💬</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PHONE_NUMBER = "201099971599";
+
+        // تم استبدال المسارات المحلية بروابط صور حقيقية ومباشرة كديمو
+        const data = {
+            mashwiyt: [
+                { id: 'm1', name: 'ربع فراخ فحم ورك', price: 100, badge: 'الأكثر طلباً', img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm2', name: 'ربع فراخ فحم صدر', price: 110, badge: '', img: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm3', name: 'نصف فراخ فحم', price: 160, badge: 'توصية الشيف', img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm4', name: 'فرخة كاملة', price: 360, badge: '', img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm5', name: 'ربع كفتة', price: 130, badge: '', img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm6', name: 'نصف كفتة', price: 220, badge: '', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm7', name: '1 كيلو كفتة', price: 400, badge: '', img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&auto=format&fit=crop&q=80' },
+                { id: 'm8', name: 'وجبة ميكس (ربع فحم + 2 سيخ كفتة)', price: 130, badge: 'ميكس مميز', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&auto=format&fit=crop&q=80' }
+            ],
+            crepeChicken: [
+                { id: 'cf1', name: 'كريب بطاطس', price: 40, badge: '', img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=300&auto=format&fit=crop&q=80' },
+                { id: 'cf2', name: 'شاورما فراخ', price: 85, badge: 'الأكثر طلباً', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&auto=format&fit=crop&q=80' },
+                { id: 'cf3', name: 'زنجر', price: 75, badge: '', img: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=300&auto=format&fit=crop&q=80' },
+                { id: 'cf4', name: 'سوبر ابو انس فراخ', price: 110, badge: 'وجبة خاصة', img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=300&auto=format&fit=crop&q=80' }
+            ],
+            crepeMeat: [
+                { id: 'cm1', name: 'برجر لحم', price: 60, badge: '', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&auto=format&fit=crop&q=80' },
+                { id: 'cm2', name: 'سجق', price: 55, badge: '', img: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=300&auto=format&fit=crop&q=80' },
+                { id: 'cm7', name: 'سوبر ابو انس لحوم', price: 110, badge: '', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&auto=format&fit=crop&q=80' }
+            ],
+            syrian: [
+                { id: 's1', name: 'بطاطس سوري', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=300&auto=format&fit=crop&q=80' },
+                { id: 's3', name: 'شاورما فراخ سوري', price: 80, badge: 'مفضل للجميع', img: 'https://images.unsplash.com/photo-1662116765994-1e2238466847?w=300&auto=format&fit=crop&q=80' }
+            ],
+            meals: [
+                { id: 'w1', name: 'شاورما عربي', price: 120, badge: '', img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?w=300&auto=format&fit=crop&q=80' },
+                { id: 'w2', name: 'شاورما عربي دبل', price: 200, badge: 'وجبة مشبعة', img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?w=300&auto=format&fit=crop&q=80' }
+            ],
+            hawawshi: [
+                { id: 'h1', name: 'حواوشي لحم', price: 25, badge: '', img: 'https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=300&auto=format&fit=crop&q=80' },
+                { id: 'h2', name: 'حواوشي مودزريلا', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&auto=format&fit=crop&q=80' }
+            ],
+            extras: [
+                { id: 'e3', name: 'باكيت بطاطس', price: 15, badge: '', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&auto=format&fit=crop&q=80' },
+                { id: 'e4', name: 'علبة ثومية', price: 15, badge: '', img: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=300&auto=format&fit=crop&q=80' }
+            ],
+            drinks: [
+                { id: 'd1', name: 'كانز بيبسي / كوكاكولا', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=300&auto=format&fit=crop&q=80' },
+                { id: 'd2', name: 'زجاجة مياه معدنية', price: 10, badge: '', img: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=300&auto=format&fit=crop&q=80' }
+            ]
+        };
+
+        let cart = {};
+
+        function renderItems(items, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = items.map(item => `
+                <div id="card-${item.id}" class="menu-card p-3 flex flex-row items-center gap-3 search-item" data-name="${item.name}">
+                    <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&auto=format&fit=crop&q=80'" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover border border-[#2e2620] shrink-0">
+                    
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h3 class="font-bold text-stone-200 text-xs sm:text-sm truncate">${item.name}</h3>
+                            ${item.badge ? `<span class="badge-handcrafted shrink-0">${item.badge}</span>` : ''}
+                        </div>
+                        <span class="inline-block mt-1 text-xs font-bold text-amber-400">${item.price} ج.م</span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 bg-[#12100e] p-1 rounded-lg border border-[#2e2620] shrink-0">
+                        <button onclick="changeQty('${item.id}', -1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-[#241d17] text-stone-300 font-bold hover:bg-[#2e2620] transition-colors text-xs flex items-center justify-center">-</button>
+                        <span id="qty-${item.id}" class="font-bold text-amber-400 w-4 text-center text-xs">0</span>
+                        <button onclick="changeQty('${item.id}', 1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-amber-700 text-white font-bold hover:bg-amber-800 transition-colors text-xs flex items-center justify-center">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function initMenu() {
+            renderItems(data.mashwiyt, 'mashwiyt-container');
+            renderItems(data.crepeChicken, 'crepe-chicken-container');
+            renderItems(data.crepeMeat, 'crepe-meat-container');
+            renderItems(data.syrian, 'syrian-container');
+            renderItems(data.meals, 'meals-container');
+            renderItems(data.hawawshi, 'hawawshi-container');
+            renderItems(data.extras, 'extras-container');
+            renderItems(data.drinks, 'drinks-container');
+
+            loadUserData();
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast-notification');
+            if (toast) {
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 1200);
+            }
+        }
+
+        function changeQty(id, delta, price, name) {
+            if (!cart[id]) {
+                if (delta > 0) {
+                    cart[id] = { name: name, price: Number(price), qty: delta };
+                    showToast();
+                }
+            } else {
+                cart[id].qty += delta;
+                if (delta > 0) showToast();
+                if (cart[id].qty <= 0) {
+                    delete cart[id];
+                }
+            }
+
+            const currentQty = cart[id] ? cart[id].qty : 0;
+            const qtyElem = document.getElementById(`qty-${id}`);
+            const cardElem = document.getElementById(`card-${id}`);
+
+            if (qtyElem) qtyElem.innerText = currentQty;
+
+            if (currentQty > 0) {
+                cardElem?.classList.add('active-card');
+            } else {
+                cardElem?.classList.remove('active-card');
+            }
+
+            updateTotal();
+        }
+
+        function removeItemCompletely(id) {
+            if (cart[id]) {
+                delete cart[id];
+                const qtyElem = document.getElementById(`qty-${id}`);
+                const cardElem = document.getElementById(`card-${id}`);
+                if (qtyElem) qtyElem.innerText = 0;
+                cardElem?.classList.remove('active-card');
+                updateTotal();
+            }
+        }
+
+        function clearCart() {
+            for (let id in cart) {
+                const qtyElem = document.getElementById(`qty-${id}`);
+                const cardElem = document.getElementById(`card-${id}`);
+                if (qtyElem) qtyElem.innerText = 0;
+                cardElem?.classList.remove('active-card');
+            }
+            cart = {};
+            updateTotal();
+        }
+
+        function renderCartPreview() {
+            const previewContainer = document.getElementById('cart-items-preview');
+            if (!previewContainer) return;
+
+            let itemsHtml = '';
+            for (let id in cart) {
+                itemsHtml += `
+                    <div class="flex justify-between items-center bg-[#241d17] p-2 rounded-lg text-xs border border-[#3b2f25]">
+                        <span class="text-stone-300 truncate max-w-[140px]">${cart[id].name}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-amber-400 font-bold">${cart[id].qty * cart[id].price} ج.م</span>
+                            <div class="flex items-center gap-1 bg-[#12100e] px-1.5 py-0.5 rounded border border-[#2e2620]">
+                                <button onclick="changeQty('${id}', -1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">-</button>
+                                <span class="text-amber-400 font-bold px-1 text-[11px]">${cart[id].qty}</span>
+                                <button onclick="changeQty('${id}', 1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">+</button>
+                            </div>
+                            <button onclick="removeItemCompletely('${id}')" class="text-rose-400 text-xs px-1">✕</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (itemsHtml === '') {
+                previewContainer.innerHTML = `<p class="text-stone-500 text-center text-xs py-2">السلة فارغة حالياً</p>`;
+            } else {
+                previewContainer.innerHTML = itemsHtml;
+            }
+        }
+
+        function updateTotal() {
+            let subtotal = 0;
+            let totalItemsCount = 0;
+
+            for (let id in cart) {
+                subtotal += cart[id].qty * cart[id].price;
+                totalItemsCount += cart[id].qty;
+            }
+
+            const zoneSelect = document.getElementById('cust-zone');
+            let shippingFee = Number(zoneSelect ? zoneSelect.value : 25);
+            let total = subtotal + (subtotal > 0 ? shippingFee : 0);
+
+            document.getElementById('floating-cart-count').innerText = totalItemsCount;
+            document.getElementById('floating-total-price').innerText = total + " ج.م";
+
+            document.getElementById('sub-total').innerText = subtotal + " ج.م";
+            document.getElementById('shipping-display').innerText = `+ ${shippingFee} ج.م توصيل`;
+            document.getElementById('total-price').innerText = total + " ج.م";
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalItemsCount > 0) {
+                floatingBar.classList.remove('hidden');
+            } else {
+                floatingBar.classList.add('hidden');
+                toggleModal(false);
+            }
+
+            renderCartPreview();
+        }
+
+        function toggleModal(show) {
+            const modal = document.getElementById('checkout-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function filterMenu() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const items = document.querySelectorAll('.search-item');
+            
+            items.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                if (name.includes(query)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleVodafoneInfo() {
+            const selectedPm = document.querySelector('input[name="payment-method"]:checked');
+            const vodaBox = document.getElementById('voda-info-box');
+            if (selectedPm && selectedPm.value.includes('فودافون')) {
+                vodaBox.classList.remove('hidden');
+            } else {
+                vodaBox.classList.add('hidden');
+            }
+        }
+
+        function copyVodaNumber() {
+            const num = document.getElementById('voda-number').innerText;
+            navigator.clipboard.writeText(num).then(() => {
+                alert("تم نسخ الرقم: " + num);
+            });
+        }
+
+        function saveUserData() {
+            const name = document.getElementById('cust-name').value;
+            const address = document.getElementById('cust-address').value;
+            localStorage.setItem('abu_anas_cust_name', name);
+            localStorage.setItem('abu_anas_cust_address', address);
+        }
+
+        function loadUserData() {
+            const name = localStorage.getItem('abu_anas_cust_name');
+            const address = localStorage.getItem('abu_anas_cust_address');
+            if (name) document.getElementById('cust-name').value = name;
+            if (address) document.getElementById('cust-address').value = address;
+        }
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    document.getElementById('cust-address').value = `موقعي الجغرافي: https://maps.google.com/?q=${lat},${lon}`;
+                    saveUserData();
+                }, () => {
+                    alert("تعذر تحديد الموقع. يُرجى كتابة العنوان يدويًا.");
+                });
+            } else {
+                alert("خاصية تحديد الموقع غير مدعومة في متصفحك.");
+            }
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const zoneSelect = document.getElementById('cust-zone');
+            const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
+
+            if (!name) {
+                alert("من فضلك أدخل اسمك أخيرًا.");
+                return;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                alert("السلة فارغة حالياً.");
+                return;
+            }
+
+            const selectedPmElem = document.querySelector('input[name="payment-method"]:checked');
+            const paymentMethod = selectedPmElem ? selectedPmElem.value : 'كاش عند الاستلام 💵';
+
+            let itemsSummary = '';
+            let subtotal = 0;
+            let itemCount = 1;
+
+            for (let id in cart) {
+                let lineTotal = cart[id].qty * cart[id].price;
+                subtotal += lineTotal;
+                itemsSummary += `  *${itemCount}.* ${cart[id].name}\n      ├ العدد: *${cart[id].qty}*\n      └ السعر: *${lineTotal} ج.م*\n\n`;
+                itemCount++;
+            }
+
+            let shippingFee = Number(zoneSelect.value);
+            let grandTotal = subtotal + shippingFee;
+
+            let msg = `🛍️ *طلب جديد - مطعم أبو أنس السوري*\n`;
+            msg += `--------------------------\n\n`;
+            
+            msg += `👤 *بيانات العميل:*\n`;
+            msg += `• *الاسم:* ${name}\n`;
+            msg += `• *المنطقة:* ${zoneText}\n`;
+            msg += `• *العنوان:* ${address || 'لم يتم تحديده'}\n`;
+            msg += `• *طريقة الدفع:* ${paymentMethod}\n\n`;
+            
+            msg += `--------------------------\n`;
+            msg += `🍽️ *تفاصيل الطلب:*\n\n${itemsSummary}`;
+            msg += `--------------------------\n\n`;
+
+            msg += `📊 *الحساب الإجمالي:*\n`;
+            msg += `• *الطلبات:* ${subtotal} ج.م\n`;
+            msg += `• *التوصيل:* ${shippingFee} ج.م\n`;
+            msg += `💰 *الإجمالي النهائي:* *${grandTotal} ج.م*\n\n`;
+            
+            msg += `أهلاً بكم في مطعم أبو أنس!`;
+
+            const encodedMsg = encodeURIComponent(msg);
+            window.open(`https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${encodedMsg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
