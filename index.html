@@ -6,95 +6,228 @@
     <title>مطعم أبو أنس السوري - أهلاً بكم</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #12100e;
+            background-color: #0d0b0a;
             color: #f3f0ea;
             -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            position: relative;
         }
 
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            background: rgba(217, 119, 6, 0.3);
+            border: 1px solid rgba(245, 158, 11, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease-out, width 0.2s, height 0.2s;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(217, 119, 6, 0.4);
+            display: none;
+        }
+        @media (min-width: 768px) { .cursor-follower { display: block; } }
+
+        .glow-title {
+            animation: textGlow 2.5s infinite alternate ease-in-out;
+        }
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(245, 158, 11, 0.2), 0 0 10px rgba(245, 158, 11, 0.1); }
+            100% { text-shadow: 0 0 20px rgba(245, 158, 11, 0.9), 0 0 35px rgba(217, 119, 6, 0.7); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444, #fbbf24);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .typed-text-hero {
+            color: #f59e0b;
+            font-weight: 800;
+        }
+        .typed-cursor {
+            color: #d97706;
+            font-size: 1.2em;
+        }
+
+        .menu-card-container { perspective: 1000px; }
         .menu-card {
-            background-color: #1c1815;
+            background-color: #181411;
             border: 1px solid #2e2620;
             border-radius: 16px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
         }
-
-        .menu-card:active {
-            transform: scale(0.99);
-        }
-
-        .menu-card.active-card {
+        .menu-card:hover { 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 20px rgba(217, 119, 6, 0.25); 
             border-color: #d97706;
-            background-color: #241d17;
         }
+        .menu-card.active-card { border-color: #f59e0b; background-color: #241d17; }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.08) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg) translateX(-100%);
+            transition: transform 0.8s ease-in-out;
+            pointer-events: none;
+        }
+        .menu-card:hover::after {
+            transform: rotate(30deg) translateX(100%);
+        }
+
+        .card-img-3d { transform: translateZ(20px); transition: transform 0.3s ease; }
+        .card-title-3d { transform: translateZ(15px); }
+        .card-btn-3d { transform: translateZ(25px); transition: transform 0.2s ease; }
 
         .badge-handcrafted {
-            background-color: #b45309;
+            background: linear-gradient(135deg, #b45309, #d97706);
             color: #fff;
             font-size: 10px;
             font-weight: 700;
             padding: 2px 8px;
             border-radius: 6px;
+            transform: translateZ(25px);
+            box-shadow: 0 2px 8px rgba(180, 83, 9, 0.4);
+        }
+
+        .btn-pulse {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(217, 119, 6, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
         }
 
         .btn-warm {
             background-color: #d97706;
             color: #ffffff;
             font-weight: 700;
-            transition: background-color 0.2s ease;
+            transition: all 0.2s ease;
         }
-
-        .btn-warm:hover {
-            background-color: #b45309;
-        }
+        .btn-warm:hover { background-color: #b45309; transform: translateY(-2px); }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.01); }
+        }
+        .animated-cart-bar { animation: floatPulse 3s infinite ease-in-out; }
     </style>
 </head>
 <body class="pb-32" onload="initMenu()">
 
-    <div id="toast-notification" class="fixed top-6 right-1/2 translate-x-1/2 z-50 bg-amber-700 text-amber-100 font-bold text-xs px-4 py-2 rounded-xl shadow-lg hidden items-center gap-2">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="cursor-follower" id="cursor"></div>
+
+    <div id="toast-notification" class="fixed top-6 right-1/2 translate-x-1/2 z-50 bg-amber-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-2xl hidden items-center gap-2 transform transition-all duration-300">
         <span>أضفنا الوجبة لسلتك 👍</span>
     </div>
 
-    <header class="bg-[#181411] border-b border-[#2e2620] sticky top-0 z-40 shadow-md">
-        <div class="bg-amber-950/60 text-amber-200/90 text-[11px] py-1 px-4 text-center border-b border-amber-900/30 font-bold">
-            بنرحب بيكم دايماً.. جاهزين لاستقبال طلباتكم من الآن 🌿
+    <header class="bg-[#14100e]/90 backdrop-blur-md border-b border-[#2e2620] sticky top-0 z-40 shadow-md">
+        
+        <div class="bg-amber-950/80 border-b border-amber-900/40 py-1 text-amber-200 text-[11px] font-bold marquee-container">
+            <div class="marquee-content space-x-8 space-x-reverse">
+                <span>🔥 خصم خاص على الطلبات العائلية</span>
+                <span>•</span>
+                <span>🛵 توصيل سريع لكافة الأماكن والمدن</span>
+                <span>•</span>
+                <span>🥙 أطعم شاورما سورية بالثومية الأصلي</span>
+                <span>•</span>
+                <span>📞 للطلب عبر الهاتف: 01099971599</span>
+            </div>
         </div>
 
-        <div class="max-w-3xl mx-auto px-4 py-4 text-center">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-amber-400">
+        <div class="max-w-3xl mx-auto px-4 py-5 text-center relative z-10">
+            <h1 class="text-2xl sm:text-3xl font-black gradient-text glow-title tracking-wide mb-2">
                 مطعم أبو أنس السوري
             </h1>
-            <p class="text-xs text-stone-400 mt-1">الأكل السوري على أصوله وبنفس طيبة</p>
             
+            <div class="text-sm sm:text-base font-bold text-stone-300 h-8 flex items-center justify-center">
+                <span>جاهزين نقدملك </span>
+                <span id="typed-hero" class="typed-text-hero mr-1"></span>
+            </div>
+
             <div class="mt-3 flex justify-center items-center gap-3 text-xs text-stone-300">
-                <a href="tel:01099971599" class="bg-[#241d17] border border-[#3b2f25] px-3 py-1 rounded-lg hover:border-amber-600 transition-colors">
-                    📞 للتواصل المباشر: 01099971599
+                <a href="tel:01099971599" class="bg-[#241d17] border border-[#3b2f25] px-3.5 py-1.5 rounded-lg hover:border-amber-600 hover:text-amber-400 active:scale-95 transition-all font-bold flex items-center gap-1">
+                    <span>📞 اتصل بنا: 01099971599</span>
+                </a>
+                <a href="#sec-mashwiyt" class="bg-amber-600/20 border border-amber-500/40 text-amber-300 px-3.5 py-1.5 rounded-lg hover:bg-amber-600 hover:text-white active:scale-95 transition-all font-bold btn-pulse">
+                    🔥 تصفح المنيو
                 </a>
             </div>
         </div>
 
-        <div class="flex gap-2 overflow-x-auto px-4 py-2 bg-[#12100e] no-scrollbar border-t border-[#2e2620] text-xs font-bold whitespace-nowrap">
-            <a href="#sec-mashwiyt" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🔥 المشويات</a>
-            <a href="#sec-crepe-chicken" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍗 كريب فراخ</a>
-            <a href="#sec-crepe-meat" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥩 كريب لحوم</a>
-            <a href="#sec-syrian" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥙 الساندوتشات</a>
-            <a href="#sec-meals" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍱 الوجبات</a>
-            <a href="#sec-hawawshi" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🫓 الحواوشي</a>
-            <a href="#sec-extras" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🍟 الإضافات</a>
-            <a href="#sec-drinks" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 transition-colors">🥤 المشروبات</a>
+        <div class="flex gap-2 overflow-x-auto px-4 py-2 bg-[#0d0b0a]/80 no-scrollbar border-t border-[#2e2620] text-xs font-bold whitespace-nowrap relative z-10">
+            <a href="#sec-mashwiyt" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🔥 المشويات</a>
+            <a href="#sec-crepe-chicken" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍗 كريب فراخ</a>
+            <a href="#sec-crepe-meat" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥩 كريب لحوم</a>
+            <a href="#sec-syrian" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥙 الساندوتشات</a>
+            <a href="#sec-meals" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍱 الوجبات</a>
+            <a href="#sec-hawawshi" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🫓 الحواوشي</a>
+            <a href="#sec-extras" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍟 الإضافات</a>
+            <a href="#sec-drinks" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥤 المشروبات</a>
         </div>
     </header>
 
-    <main class="max-w-3xl mx-auto px-4 pt-5 space-y-7">
+    <main class="max-w-3xl mx-auto px-4 pt-5 space-y-7 relative z-10">
 
         <div>
             <input type="text" id="search-input" onkeyup="filterMenu()" placeholder="عن إيه بتدور؟ (شاورما، كريب، كفتة...)" 
-                class="w-full bg-[#1c1815] text-stone-200 placeholder-stone-500 px-4 py-2.5 rounded-xl border border-[#2e2620] focus:outline-none focus:border-amber-600 text-xs sm:text-sm font-semibold transition-colors">
+                class="w-full bg-[#181411] text-stone-200 placeholder-stone-500 px-4 py-2.5 rounded-xl border border-[#2e2620] focus:outline-none focus:border-amber-600 text-xs sm:text-sm font-semibold transition-colors shadow-inner">
         </div>
 
         <section id="sec-mashwiyt">
@@ -137,26 +270,54 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="drinks-container"></div>
         </section>
 
-        <footer class="pt-6 pb-2 text-center text-xs text-stone-500 border-t border-[#2e2620]">
-            <p>مطعم أبو أنس السوري - نتمنى لكم وجبة شهية 🍽️</p>
-            <p class="mt-1 text-[11px]">تصميم وتطوير: <a href="https://api.whatsapp.com/send?phone=201070131431" target="_blank" class="text-stone-400 underline hover:text-amber-400">أحمد عبد الحافظ</a></p>
+        <footer class="pt-8 pb-4 text-center border-t border-[#2e2620]">
+            <p class="text-xs text-stone-400 mb-4">مطعم أبو أنس السوري - نتمنى لكم وجبة شهية 🍽️</p>
+            
+            <div class="bg-gradient-to-r from-[#1c1815] via-[#241d17] to-[#1c1815] border border-amber-600/30 rounded-2xl p-4 shadow-xl max-w-md mx-auto relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
+                
+                <span class="text-[10px] bg-amber-600/20 text-amber-400 border border-amber-500/30 font-bold px-2.5 py-0.5 rounded-full inline-block mb-2">
+                    ✨ تصميم موقع أو منيو تفاعلي؟
+                </span>
+                
+                <h4 class="text-xs sm:text-sm font-extrabold text-stone-200 mb-1">
+                    عايز منيو الكتروني إحترافي زي ده لمطعمك أو مشروعك؟ 🚀
+                </h4>
+                
+                <p class="text-[11px] text-stone-400 mb-3 leading-relaxed">
+                    تصميم مواقع وسريع ومناسب لكل الموبايلات يزود مبيعاتك ويخلي زباينك تطلب بسهولة!
+                </p>
+
+                <div class="flex justify-center items-center gap-2">
+                    <a href="https://api.whatsapp.com/send?phone=201070131431&text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A3%D8%A8%D9%88%20%D8%A3%D9%86%D8%B3%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%86%D9%8A%D9%88%20%D8%B2%D9%8A%D9%87%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg active:scale-95 transition-all flex items-center gap-1 shadow-md">
+                        <span>💬 تواصل واتساب</span>
+                    </a>
+                    <a href="tel:01070131431" class="bg-[#2e2620] hover:bg-[#3b2f25] text-amber-400 font-bold text-xs px-3 py-1.5 rounded-lg border border-[#3b2f25] active:scale-95 transition-all">
+                        📞 01070131431
+                    </a>
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-[#2e2620]/60 text-[10px] text-stone-500 font-bold">
+                    تطوير بواسطة: <span class="text-amber-400">أحمد عبد الحافظ</span>
+                </div>
+            </div>
         </footer>
     </main>
 
-    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-md mx-auto hidden">
-        <button onclick="toggleModal(true)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-xl flex justify-between items-center transition-all">
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-md mx-auto hidden animated-cart-bar">
+        <button onclick="toggleModal(true)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-2xl flex justify-between items-center transition-all border border-amber-500/30 btn-pulse">
             <div class="flex items-center gap-2">
-                <span id="floating-cart-count" class="bg-amber-900 text-amber-200 text-xs px-2 py-0.5 rounded-md">0</span>
+                <span id="floating-cart-count" class="bg-amber-950 text-amber-300 text-xs px-2 py-0.5 rounded-md font-mono">0</span>
                 <span class="text-xs">سلة الطلبات</span>
             </div>
             <div class="flex items-center gap-3">
-                <span id="floating-total-price" class="text-sm">0 ج.م</span>
+                <span id="floating-total-price" class="text-sm font-bold">0 ج.م</span>
                 <span class="text-xs bg-amber-800/80 px-2.5 py-1 rounded-lg">إكمال الطلب 👈</span>
             </div>
         </button>
     </div>
 
-    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden justify-center items-end sm:items-center p-0 sm:p-4">
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden justify-center items-end sm:items-center p-0 sm:p-4">
         <div class="bg-[#181411] border border-[#2e2620] w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto relative shadow-2xl">
             
             <button onclick="toggleModal(false)" class="absolute top-3 left-3 text-stone-400 hover:text-stone-200 bg-[#241d17] rounded-full w-7 h-7 flex items-center justify-center font-bold text-xs">✕</button>
@@ -195,6 +356,12 @@
                         </button>
                     </div>
                 </div>
+
+                <div>
+                    <label class="block text-stone-400 mb-1 text-[11px]">ملاحظات إضافية (اختياري):</label>
+                    <input type="text" id="cust-notes" placeholder="بدون ثومية، زيادة كاتشب، إلخ..." 
+                        class="w-full bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
+                </div>
             </div>
 
             <div class="space-y-2 pt-1 text-xs">
@@ -228,7 +395,7 @@
                     <div id="total-price" class="text-base font-extrabold text-emerald-400">25 ج.م</div>
                 </div>
 
-                <button onclick="sendToWhatsApp()" class="btn-warm px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs">
+                <button onclick="sendToWhatsApp()" class="btn-warm px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs btn-pulse">
                     <span>إرسال الطلب للواتساب</span>
                     <span>💬</span>
                 </button>
@@ -239,7 +406,6 @@
     <script>
         const PHONE_NUMBER = "201099971599";
 
-        // تم استبدال المسارات المحلية بروابط صور حقيقية ومباشرة كديمو
         const data = {
             mashwiyt: [
                 { id: 'm1', name: 'ربع فراخ فحم ورك', price: 100, badge: 'الأكثر طلباً', img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300&auto=format&fit=crop&q=80' },
@@ -291,21 +457,23 @@
             if (!container) return;
             
             container.innerHTML = items.map(item => `
-                <div id="card-${item.id}" class="menu-card p-3 flex flex-row items-center gap-3 search-item" data-name="${item.name}">
-                    <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&auto=format&fit=crop&q=80'" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover border border-[#2e2620] shrink-0">
-                    
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <h3 class="font-bold text-stone-200 text-xs sm:text-sm truncate">${item.name}</h3>
-                            ${item.badge ? `<span class="badge-handcrafted shrink-0">${item.badge}</span>` : ''}
+                <div class="menu-card-container search-item" data-name="${item.name}">
+                    <div id="card-${item.id}" class="menu-card p-3 flex flex-row items-center gap-3">
+                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&auto=format&fit=crop&q=80'" alt="${item.name}" class="card-img-3d w-14 h-14 rounded-lg object-cover border border-[#2e2620] shrink-0 shadow-md">
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="card-title-3d font-bold text-stone-200 text-xs sm:text-sm truncate">${item.name}</h3>
+                                ${item.badge ? `<span class="badge-handcrafted shrink-0">${item.badge}</span>` : ''}
+                            </div>
+                            <span class="inline-block mt-1 text-xs font-bold text-amber-400 card-title-3d">${item.price} ج.م</span>
                         </div>
-                        <span class="inline-block mt-1 text-xs font-bold text-amber-400">${item.price} ج.م</span>
-                    </div>
 
-                    <div class="flex items-center gap-1.5 bg-[#12100e] p-1 rounded-lg border border-[#2e2620] shrink-0">
-                        <button onclick="changeQty('${item.id}', -1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-[#241d17] text-stone-300 font-bold hover:bg-[#2e2620] transition-colors text-xs flex items-center justify-center">-</button>
-                        <span id="qty-${item.id}" class="font-bold text-amber-400 w-4 text-center text-xs">0</span>
-                        <button onclick="changeQty('${item.id}', 1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-amber-700 text-white font-bold hover:bg-amber-800 transition-colors text-xs flex items-center justify-center">+</button>
+                        <div class="card-btn-3d flex items-center gap-1.5 bg-[#12100e] p-1 rounded-lg border border-[#2e2620] shrink-0">
+                            <button onclick="changeQty('${item.id}', -1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-[#241d17] text-stone-300 font-bold hover:bg-[#2e2620] active:scale-95 transition-all text-xs flex items-center justify-center">-</button>
+                            <span id="qty-${item.id}" class="font-bold text-amber-400 w-4 text-center text-xs font-mono">0</span>
+                            <button onclick="changeQty('${item.id}', 1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-amber-700 text-white font-bold hover:bg-amber-800 active:scale-95 transition-all text-xs flex items-center justify-center">+</button>
+                        </div>
                     </div>
                 </div>
             `).join('');
@@ -322,6 +490,118 @@
             renderItems(data.drinks, 'drinks-container');
 
             loadUserData();
+            init3DEffects();
+            initTypewriter();
+            initParticles();
+        }
+
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            const particleCount = 35;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.5,
+                    color: Math.random() > 0.5 ? 'rgba(245, 158, 11, ' : 'rgba(217, 119, 6, ',
+                    alpha: Math.random() * 0.5 + 0.2,
+                    speedY: Math.random() * 0.8 + 0.2,
+                    speedX: (Math.random() - 0.5) * 0.4
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < 0) {
+                        p.y = canvas.height;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#d97706';
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function initTypewriter() {
+            if (document.getElementById('typed-hero')) {
+                new Typed('#typed-hero', {
+                    strings: [
+                        'أفضل شاورما سوري 🔥',
+                        'مشويات على الفحم 🥩',
+                        'أطعم كريب مقرمش 🍗',
+                        'وجبات وبوكسات عائلية 🍱'
+                    ],
+                    typeSpeed: 40,
+                    backSpeed: 20,
+                    backDelay: 1500,
+                    loop: true,
+                    showCursor: true,
+                    cursorChar: '❚'
+                });
+            }
+        }
+
+        function init3DEffects() {
+            const cursor = document.getElementById('cursor');
+
+            document.addEventListener('mousemove', (e) => {
+                if (cursor) {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                }
+            });
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = (((y - centerY) / centerY) * -8).toFixed(2);
+                    const rotateY = (((x - centerX) / centerX) * 8).toFixed(2);
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform 0.4s ease';
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+
+                card.addEventListener('mouseenter', () => {
+                    card.style.transition = 'none';
+                });
+            });
         }
 
         function showToast() {
@@ -397,10 +677,10 @@
                     <div class="flex justify-between items-center bg-[#241d17] p-2 rounded-lg text-xs border border-[#3b2f25]">
                         <span class="text-stone-300 truncate max-w-[140px]">${cart[id].name}</span>
                         <div class="flex items-center gap-2">
-                            <span class="text-amber-400 font-bold">${cart[id].qty * cart[id].price} ج.م</span>
+                            <span class="text-amber-400 font-bold font-mono">${cart[id].qty * cart[id].price} ج.م</span>
                             <div class="flex items-center gap-1 bg-[#12100e] px-1.5 py-0.5 rounded border border-[#2e2620]">
                                 <button onclick="changeQty('${id}', -1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">-</button>
-                                <span class="text-amber-400 font-bold px-1 text-[11px]">${cart[id].qty}</span>
+                                <span class="text-amber-400 font-bold px-1 text-[11px] font-mono">${cart[id].qty}</span>
                                 <button onclick="changeQty('${id}', 1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">+</button>
                             </div>
                             <button onclick="removeItemCompletely('${id}')" class="text-rose-400 text-xs px-1">✕</button>
@@ -465,7 +745,7 @@
             items.forEach(item => {
                 const name = item.getAttribute('data-name').toLowerCase();
                 if (name.includes(query)) {
-                    item.style.display = 'flex';
+                    item.style.display = 'block';
                 } else {
                     item.style.display = 'none';
                 }
@@ -508,7 +788,7 @@
                 navigator.geolocation.getCurrentPosition(position => {
                     const lat = position.coords.latitude;
                     const lon = position.coords.longitude;
-                    document.getElementById('cust-address').value = `موقعي الجغرافي: https://maps.google.com/?q=${lat},${lon}`;
+                    document.getElementById('cust-address').value = `موقعي: https://www.google.com/maps?q=${lat},${lon}`;
                     saveUserData();
                 }, () => {
                     alert("تعذر تحديد الموقع. يُرجى كتابة العنوان يدويًا.");
@@ -521,11 +801,12 @@
         function sendToWhatsApp() {
             const name = document.getElementById('cust-name').value.trim();
             const address = document.getElementById('cust-address').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
             const zoneSelect = document.getElementById('cust-zone');
             const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
 
             if (!name) {
-                alert("من فضلك أدخل اسمك أخيرًا.");
+                alert("من فضلك أدخل اسمك أولاً.");
                 return;
             }
 
@@ -558,6 +839,7 @@
             msg += `• *الاسم:* ${name}\n`;
             msg += `• *المنطقة:* ${zoneText}\n`;
             msg += `• *العنوان:* ${address || 'لم يتم تحديده'}\n`;
+            if (notes) msg += `• *ملاحظات:* ${notes}\n`;
             msg += `• *طريقة الدفع:* ${paymentMethod}\n\n`;
             
             msg += `--------------------------\n`;
