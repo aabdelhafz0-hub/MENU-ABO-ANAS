@@ -195,5 +195,94 @@ console.log('%cصنع بواسطة Abo Hafz','font:800 22px sans-serif;color:#ef
 })();
 draw();setInterval(()=>$("clk").textContent=new Date().toLocaleTimeString("en-GB"),1000);
 </script>
+<script>
+/* حرف M 💍 ❤️ — بيتطبع بجنون على الشاشة كلها كل شوية.
+   ملف مستقل: بيحقن CSS بنفسه ومفيهوش أي اعتماد. للتشغيل اليدوي: MRing.fire()  — للإيقاف: MRing.stop() */
+(function () {
+  "use strict";
+  if (window.MRing) return;
+  var cfg = Object.assign({ first: 6000, min: 25000, max: 45000, cell: 105, hold: 2200, sound: false }, window.MRING_CONFIG || {});
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#ff3d7f", "#ffc46e", "#ff6b6b", "#c77dff", "#5ff3e0", "#ffd166", "#ff8fab"];
+  var timer = 0, running = false, layer;
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#mring-layer{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}" +
+    "#mring-layer.flash::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,61,127,.0) 35%,rgba(255,61,127,.28) 100%);animation:mringFlash .9s ease-out both}" +
+    ".mring-s{position:absolute;display:inline-flex;align-items:center;gap:.08em;white-space:nowrap;direction:ltr;line-height:1;font-weight:900;" +
+    "font-family:'Playfair Display',Georgia,'Times New Roman',serif;color:var(--mc);filter:drop-shadow(0 2px 0 rgba(0,0,0,.25)) drop-shadow(0 0 10px var(--mc));" +
+    "opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(3.2);animation:mringStamp .38s cubic-bezier(.2,1.5,.4,1) forwards,mringOut .6s ease-in var(--hold) forwards}" +
+    ".mring-s i{font-style:normal;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:.8em}" +
+    "@keyframes mringStamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(3.2)}55%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(.88)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}" +
+    "@keyframes mringOut{to{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.4) translateY(-40px)}}" +
+    "@keyframes mringFlash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}" +
+    "@keyframes mringShake{0%,100%{transform:none}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}}" +
+    "html.mring-shake body{animation:mringShake .28s 2}" +
+    "@media (prefers-reduced-motion:reduce){.mring-s{animation:mringOut .6s ease-in var(--hold) forwards;opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}html.mring-shake body{animation:none}}" +
+    "@media print{#mring-layer{display:none!important}}";
+  document.head.appendChild(css);
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function layerEl() {
+    if (!layer || !layer.parentNode) { layer = document.createElement("div"); layer.id = "mring-layer"; layer.setAttribute("aria-hidden", "true"); document.body.appendChild(layer); }
+    return layer;
+  }
+
+  function beep() {
+    if (!cfg.sound) return;
+    try {
+      var A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), g = A.createGain();
+      o.type = "triangle"; o.frequency.value = rnd(520, 880); g.gain.setValueAtTime(.05, A.currentTime); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + .12);
+      o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + .13); setTimeout(function () { A.close(); }, 300);
+    } catch (e) {}
+  }
+
+  function stampAt(L, x, y, size, hold) {
+    var s = document.createElement("span"); s.className = "mring-s";
+    s.style.left = x + "px"; s.style.top = y + "px"; s.style.fontSize = size + "px";
+    s.style.setProperty("--r", rnd(-28, 28).toFixed(1) + "deg");
+    s.style.setProperty("--mc", COLORS[Math.floor(Math.random() * COLORS.length)]);
+    s.style.setProperty("--hold", hold + "ms");
+    s.innerHTML = "M<i>💍</i><i>❤️</i>";
+    L.appendChild(s);
+  }
+
+  function fire() {
+    if (document.hidden) return;
+    var L = layerEl(), W = innerWidth, H = innerHeight, cell = Math.max(80, cfg.cell * (W < 640 ? .85 : 1));
+    var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell), cells = [];
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) cells.push([c, r]);
+    if (cells.length > 110) cells = shuffle(cells).slice(0, 110); else shuffle(cells);
+    var step = reduce ? 0 : Math.max(10, Math.min(38, 1500 / cells.length));
+    if (reduce) cells = cells.slice(0, 12);
+
+    L.classList.remove("flash"); void L.offsetWidth; if (!reduce) L.classList.add("flash");
+    if (!reduce) { document.documentElement.classList.add("mring-shake"); setTimeout(function () { document.documentElement.classList.remove("mring-shake"); }, 600); }
+
+    // ختم كبير في النص الأول
+    stampAt(L, W / 2, H / 2, Math.min(W, H) * .42, cfg.hold + cells.length * step);
+    cells.forEach(function (p, i) {
+      setTimeout(function () {
+        var x = (p[0] + .5) * cell + rnd(-cell * .3, cell * .3), y = (p[1] + .5) * cell + rnd(-cell * .3, cell * .3);
+        stampAt(L, x, y, rnd(cell * .32, cell * .62), cfg.hold - i * step * .4 > 400 ? cfg.hold : 400); beep();
+      }, i * step);
+    });
+    setTimeout(function () { L.innerHTML = ""; }, cfg.hold + cells.length * step + 1200);
+  }
+
+  function schedule(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(function () { fire(); schedule(rnd(cfg.min, cfg.max)); }, delay);
+  }
+  function start() { if (running) return; running = true; schedule(cfg.first); }
+  function stop() { running = false; clearTimeout(timer); if (layer) layer.innerHTML = ""; }
+
+  window.MRing = { fire: fire, start: start, stop: stop };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
 </body>
 </html>
