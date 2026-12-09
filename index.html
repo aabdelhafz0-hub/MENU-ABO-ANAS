@@ -1,862 +1,199 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مطعم أبو أنس السوري - أهلاً بكم</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #0d0b0a;
-            color: #f3f0ea;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .cursor-follower {
-            position: fixed;
-            width: 25px;
-            height: 25px;
-            background: rgba(217, 119, 6, 0.3);
-            border: 1px solid rgba(245, 158, 11, 0.6);
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            transition: transform 0.08s ease-out, width 0.2s, height 0.2s;
-            z-index: 9999;
-            box-shadow: 0 0 15px rgba(217, 119, 6, 0.4);
-            display: none;
-        }
-        @media (min-width: 768px) { .cursor-follower { display: block; } }
-
-        .glow-title {
-            animation: textGlow 2.5s infinite alternate ease-in-out;
-        }
-        @keyframes textGlow {
-            0% { text-shadow: 0 0 5px rgba(245, 158, 11, 0.2), 0 0 10px rgba(245, 158, 11, 0.1); }
-            100% { text-shadow: 0 0 20px rgba(245, 158, 11, 0.9), 0 0 35px rgba(217, 119, 6, 0.7); }
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #fbbf24, #f97316, #ef4444, #fbbf24);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientShift 4s ease infinite;
-        }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 18s linear infinite;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        .typed-text-hero {
-            color: #f59e0b;
-            font-weight: 800;
-        }
-        .typed-cursor {
-            color: #d97706;
-            font-size: 1.2em;
-        }
-
-        .menu-card-container { perspective: 1000px; }
-        .menu-card {
-            background-color: #181411;
-            border: 1px solid #2e2620;
-            border-radius: 16px;
-            transform-style: preserve-3d;
-            will-change: transform;
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-        }
-        .menu-card:hover { 
-            box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 20px rgba(217, 119, 6, 0.25); 
-            border-color: #d97706;
-        }
-        .menu-card.active-card { border-color: #f59e0b; background-color: #241d17; }
-
-        .menu-card::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                60deg,
-                transparent 30%,
-                rgba(255, 255, 255, 0.08) 50%,
-                transparent 70%
-            );
-            transform: rotate(30deg) translateX(-100%);
-            transition: transform 0.8s ease-in-out;
-            pointer-events: none;
-        }
-        .menu-card:hover::after {
-            transform: rotate(30deg) translateX(100%);
-        }
-
-        .card-img-3d { transform: translateZ(20px); transition: transform 0.3s ease; }
-        .card-title-3d { transform: translateZ(15px); }
-        .card-btn-3d { transform: translateZ(25px); transition: transform 0.2s ease; }
-
-        .badge-handcrafted {
-            background: linear-gradient(135deg, #b45309, #d97706);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 6px;
-            transform: translateZ(25px);
-            box-shadow: 0 2px 8px rgba(180, 83, 9, 0.4);
-        }
-
-        .btn-pulse {
-            animation: pulseGlow 2s infinite;
-        }
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6); }
-            70% { box-shadow: 0 0 0 12px rgba(217, 119, 6, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
-        }
-
-        .btn-warm {
-            background-color: #d97706;
-            color: #ffffff;
-            font-weight: 700;
-            transition: all 0.2s ease;
-        }
-        .btn-warm:hover { background-color: #b45309; transform: translateY(-2px); }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        @keyframes floatPulse {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-4px) scale(1.01); }
-        }
-        .animated-cart-bar { animation: floatPulse 3s infinite ease-in-out; }
-    </style>
+<meta charset="utf-8">
+<title>عالم التمريض — موسوعة تمريضية: العلامات الحيوية، الحقن، الكانولات، الجرعات | Abo Hafz</title>
+<meta name="author" content="Abo Hafz">
+<meta name="claude:search" content="موسوعة تمريضية عربية تفاعلية. فيها مراقب علامات حيوية محاكي، بطاقات العلامات الحيوية بنطاقات مرجعية حسب الفئة العمرية، دليل الحقن، أطلس الكانولات، حاسبة جرعات واختبار سريع. تصميم أحمر وأزرق بواجهة عربية من اليمين لليسار، يشبه الموسوعات التمريضية المصغرة.">
+<meta name="description" content="موسوعة تمريضية عربية: العلامات الحيوية، دليل الحقن، أطلس الكانولات، حاسبة الجرعات واختبار تفاعلي. للأغراض التعليمية فقط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--card:#fff;--tx:#14213d;--mut:#5b6785;--red:#ef4444;--redl:#fde4e4;--grn:#16a34a;--grnl:#e7f7ee;--amb:#d97706;--ambl:#fff3dc;--bd:#e3e9f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--tx:#e8edf9;--mut:#9aa7c7;--redl:#3a1c26;--grnl:#12301f;--ambl:#3a2c12;--bd:#26324f}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--tx:#e8edf9;--mut:#9aa7c7;--redl:#3a1c26;--grnl:#12301f;--ambl:#3a2c12;--bd:#26324f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;display:flex;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;width:84px;background:var(--card);border-inline-start:1px solid var(--bd);display:flex;flex-direction:column;gap:6px;padding:10px 6px;overflow-y:auto;order:2}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600;text-align:center}
+nav a span{font-size:22px}nav a.on{background:var(--red);color:#fff}
+main{flex:1;min-width:0;padding:0 18px 40px;order:1}
+header{text-align:center;padding:14px 0 10px}header h1{margin:0;font-size:26px;color:var(--red)}header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.mon{background:#0a0f1c;border-radius:18px;padding:10px 14px;color:#fff;border:2px solid #1d2a47}
+.mon .top{display:flex;justify-content:space-between;font-size:12px;color:#9fb0d8;margin-bottom:4px}
+.mon canvas{width:100%;height:150px;display:block}
+.nums{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap;font-weight:800;font-size:22px;direction:ltr}
+.nums small{display:block;font-size:11px;font-weight:600;direction:rtl}
+.hr{color:#ff5a5a}.sp{color:#35c2ff}.rr{color:#ffd23f}.bp{color:#f08cff}.tp{color:#7dffb0}
+.btn{background:var(--red);color:#fff;border:0;border-radius:16px;padding:14px;font:700 16px Cairo,sans-serif;width:100%;cursor:pointer;margin:12px 0}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:30px;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;border-inline-end:5px solid var(--red);box-shadow:0 4px 18px rgba(20,33,61,.07)}
+.card h3{margin:0 0 8px;font-size:18px}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 4px}
+select,input[type=number],input[type=text]{width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 15px Cairo,sans-serif}
+input[type=range]{width:100%;accent-color:var(--red)}
+.val{background:var(--redl);border-radius:12px;padding:10px;display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
+.st{border-radius:14px;padding:10px;margin-top:10px;font-size:13px;line-height:1.7;border-inline-end:4px solid}
+.ok{background:var(--grnl);border-color:var(--grn)}.hi{background:var(--redl);border-color:var(--red)}.lo{background:var(--ambl);border-color:var(--amb)}
+.st b{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid var(--bd);text-align:start}
+.wrap{overflow-x:auto;background:var(--card);border-radius:18px;padding:8px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-inline-end:6px}
+.q button{display:block;width:100%;text-align:start;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 14px Cairo,sans-serif;cursor:pointer}
+.warn{font-size:12px;color:var(--mut);margin-top:24px;text-align:center}nav{overflow-x:auto}header h1{background:linear-gradient(90deg,#ef4444,#7c3aed,#1a6fc4);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:34px;font-weight:800}details.card{margin-bottom:10px}summary{cursor:pointer;font-weight:700;font-size:17px}details ol,details ul{line-height:1.9;margin:8px 0 0;padding-inline-start:22px}.tag{display:inline-block;background:var(--redl);color:var(--red);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}.card p{margin:4px 0;font-size:14px;line-height:1.7}.res{font-weight:800;font-size:20px;margin-top:10px}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}body::before{content:'';position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,rgba(239,68,68,.2),transparent 40%),radial-gradient(circle at 80% 70%,rgba(56,130,246,.22),transparent 40%),radial-gradient(circle at 60% 10%,rgba(168,85,247,.15),transparent 35%);animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(6%,4%) rotate(8deg) scale(1.12)}}nav{z-index:2}main{position:relative;z-index:1}.card,.wrap{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(239,68,68,.25)}.mon{box-shadow:0 0 34px rgba(56,189,248,.4),0 0 70px rgba(239,68,68,.25)}main>*{opacity:0}body.go main>*{animation:rise .9s both}body.go main>*:nth-child(2){animation-delay:.12s}body.go main>*:nth-child(3){animation-delay:.24s}body.go main>*:nth-child(4){animation-delay:.36s}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}#intro{position:fixed;inset:0;z-index:99;background:#05070f;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .9s,transform .9s}#intro.out{opacity:0;transform:scale(1.7);pointer-events:none}#ic{position:absolute;inset:0;width:100%;height:100%}.icc{position:relative;display:grid;place-items:center;text-align:center}.icc>*{grid-area:1/1}#ibpm{font:800 clamp(80px,18vw,190px)/1 Cairo,sans-serif;color:#ff3b4e;text-shadow:0 0 40px #f33;direction:ltr;transition:all .4s}.ilb{margin-top:min(26vw,210px);letter-spacing:.4em;color:#ff8a96;transition:all .4s}#ittl{margin:0;font-size:clamp(48px,12vw,130px);font-weight:800;opacity:0;transform:scale(5);filter:blur(24px);background:linear-gradient(90deg,#ff3b4e,#a855f7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:blur(24px) drop-shadow(0 0 20px #a855f7)}#isub,#itag{opacity:0;transition:opacity .8s}#isub{margin-top:min(24vw,190px);letter-spacing:.5em;font-weight:700;color:#38bdf8;font-size:clamp(12px,3vw,22px);direction:ltr}#itag{margin-top:min(36vw,280px);color:#cbd5f5;font-size:clamp(14px,3.4vw,24px)}#intro.p2 #ittl{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 20px #a855f7);transition:all .7s cubic-bezier(.2,1.4,.3,1)}#intro.p2 #ibpm,#intro.p2 .ilb{opacity:0;transform:scale(.2)}#intro.p3 #isub,#intro.p3 #itag{opacity:1}#intro.p3 #ittl{animation:gl .35s steps(2) 3}@keyframes gl{25%{transform:translate(-6px,2px) skewX(6deg)}75%{transform:translate(6px,-2px) skewX(-6deg)}}#iring{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border:3px solid #fff;border-radius:50%;opacity:0}#intro.p2 #iring{animation:ring 1.3s ease-out}@keyframes ring{from{opacity:1;transform:scale(0)}to{opacity:0;transform:scale(90)}}#iflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#intro.p2 #iflash{animation:fl .6s}@keyframes fl{from{opacity:.9}to{opacity:0}}#iskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 14px;font:600 13px Cairo,sans-serif;cursor:pointer}@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}.mon{border:3px solid transparent;background:linear-gradient(#0a0f1c,#0a0f1c) padding-box,conic-gradient(from var(--ang),#ef4444,#a855f7,#38bdf8,#22c55e,#ef4444) border-box;animation:rot 4s linear infinite}@keyframes rot{to{--ang:360deg}}.card{position:relative;overflow:hidden}.card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 60%)}.card:hover::after{opacity:1}h2{display:inline-block}h2::after{content:'';display:block;height:4px;border-radius:4px;margin-top:4px;background:linear-gradient(90deg,#ef4444,#a855f7,#38bdf8,#ef4444);background-size:200%;animation:sh 3s linear infinite}@keyframes sh{to{background-position:200%}}nav a{transition:transform .25s,color .25s,box-shadow .25s}nav a:hover{transform:scale(1.12);color:var(--red)}nav a.on{box-shadow:0 0 24px rgba(239,68,68,.75)}#th{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px;cursor:pointer;box-shadow:0 0 22px rgba(168,85,247,.5);transition:transform .4s}#th:hover{transform:rotate(180deg) scale(1.1)}#spot{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.25),transparent 65%);pointer-events:none;z-index:0}.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;padding:26px;border-radius:30px;margin:14px 0;position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px);border:1px solid var(--bd);box-shadow:0 20px 60px rgba(168,85,247,.2)}.hx{flex:1 1 320px}.kick{display:inline-block;background:linear-gradient(90deg,#ef4444,#a855f7);color:#fff;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:700}.big{font-size:clamp(34px,6vw,66px);font-weight:800;line-height:1.25;margin:10px 0}#tw{background:linear-gradient(90deg,#ef4444,#a855f7,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}#tw::after{content:'|';color:var(--red);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.stats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0}.stats b{display:block;font-size:36px;color:var(--red);text-shadow:0 0 18px rgba(239,68,68,.45)}.stats span{font-size:12px;color:var(--mut)}.ctas{display:flex;gap:10px;flex-wrap:wrap}.ctas a{background:linear-gradient(90deg,#ef4444,#a855f7);color:#fff;text-decoration:none;padding:12px 20px;border-radius:16px;font-weight:700;box-shadow:0 8px 26px rgba(168,85,247,.45);transition:transform .25s}.ctas a:hover{transform:translateY(-4px) scale(1.05)}.orb{position:relative;width:270px;height:270px;flex:none}.orb::before,.orb::after{content:'';position:absolute;inset:60px;border-radius:50%;border:2px solid #ef4444;animation:rip 2.7s ease-out infinite}.orb::after{animation-delay:1.35s}@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}.core{position:absolute;inset:72px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle at 35% 30%,#ff9aa5,#ef4444 55%,#7f1d1d);box-shadow:0 0 70px #ef4444,inset -10px -14px 30px rgba(0,0,0,.35);animation:beat .9s infinite}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}.orbit{position:absolute;inset:0;animation:spin 14s linear infinite}.orbit i{position:absolute;left:50%;top:50%;margin:-19px;width:38px;height:38px;display:grid;place-items:center;font-style:normal;font-size:26px;border-radius:50%;background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 0 16px rgba(56,189,248,.6);transform:rotate(calc(var(--a)*1deg)) translateX(122px) rotate(calc(var(--a)*-1deg))}.orbit i span{display:block;animation:spin 14s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}.by{display:inline-block;margin-top:6px;padding:3px 14px;border-radius:20px;border:1px solid var(--bd);font-size:13px;color:var(--mut)}.by b,.foot b{background:linear-gradient(90deg,#ef4444,#a855f7,#38bdf8,#ef4444);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3s linear infinite}.foot{text-align:center;margin-top:34px;font-weight:700;font-size:18px}.mq{overflow:hidden;white-space:nowrap;border-radius:14px;margin:8px 0;padding:8px 0;background:linear-gradient(90deg,#ef4444,#a855f7,#38bdf8);color:#fff;font-weight:700;direction:ltr}.mq div{display:inline-block;padding-left:100%;animation:mqm 26s linear infinite}@keyframes mqm{to{transform:translateX(-100%)}}.card::before{content:'Abo Hafz';position:absolute;left:10px;bottom:6px;font-size:10px;letter-spacing:1px;opacity:.28;pointer-events:none}.wrap::after{content:'Abo Hafz';display:block;text-align:end;font-size:10px;opacity:.35;padding:4px 8px}.nvc{margin-top:auto;margin-inline-start:auto;text-align:center;font-size:10px;font-weight:800;color:var(--mut);padding:6px 4px;letter-spacing:1px}header h1{animation:hg 7s infinite;cursor:pointer}@keyframes hg{0%,88%,100%{transform:none}90%{transform:translate(-4px,1px) skewX(6deg)}92%{transform:translate(4px,-1px) skewX(-6deg)}94%{transform:scale(1.07)}96%{transform:none}}#iby{margin-top:min(46vw,340px);opacity:0;transition:opacity .8s .3s;color:#ffd23f;font-weight:700;letter-spacing:.14em;font-size:clamp(13px,3vw,20px);direction:ltr}#intro.p3 #iby{opacity:1}#pulse{position:fixed;inset:0;z-index:60;pointer-events:none;display:grid;place-items:center;text-align:center;opacity:0;background:radial-gradient(circle,rgba(5,7,15,.85),rgba(5,7,15,.4) 70%,transparent)}#pulse>*{grid-area:1/1}#pulse.on{animation:pin 3s ease both}@keyframes pin{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}.pt{font-size:clamp(44px,12vw,120px);font-weight:800;color:transparent;background:linear-gradient(90deg,#ff3b4e,#a855f7,#38bdf8);-webkit-background-clip:text;background-clip:text;filter:blur(0) drop-shadow(0 0 22px #a855f7)}#pulse.on .pt{animation:pz 3s both}@keyframes pz{0%{transform:scale(4);filter:blur(24px) drop-shadow(0 0 22px #a855f7)}18%{transform:scale(1);filter:blur(0) drop-shadow(0 0 22px #a855f7)}30%{transform:translate(-6px,2px) skewX(6deg)}36%{transform:translate(6px,-2px) skewX(-6deg)}42%,100%{transform:scale(1)}}.ps,.pb{opacity:0;direction:ltr;font-weight:700}.ps{margin-top:min(26vw,200px);letter-spacing:.5em;color:#38bdf8}.pb{margin-top:min(42vw,300px);letter-spacing:.12em;color:#ffd23f}#pulse.on .ps,#pulse.on .pb{animation:pf 3s both}@keyframes pf{0%,25%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}.pr{width:30px;height:30px;border:3px solid #fff;border-radius:50%;opacity:0}#pulse.on .pr{animation:ring 1.4s ease-out}@media (prefers-reduced-motion:reduce){main>*{opacity:1!important;animation:none!important}.mq div,header h1,#pulse{animation:none!important}#pulse{display:none}.orbit,.orbit i span,.core,.mon{animation:none}}
+@media(max-width:700px){body{flex-direction:column}nav{order:3;position:fixed;bottom:0;inset-inline:0;top:auto;height:auto;width:100%;flex-direction:row;border-top:1px solid var(--bd);border-inline-start:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}nav a{min-width:64px}main{padding-bottom:100px}h2{font-size:24px}}
+</style>
 </head>
-<body class="pb-32" onload="initMenu()">
-
-    <canvas id="particles-canvas"></canvas>
-
-    <div class="cursor-follower" id="cursor"></div>
-
-    <div id="toast-notification" class="fixed top-6 right-1/2 translate-x-1/2 z-50 bg-amber-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-2xl hidden items-center gap-2 transform transition-all duration-300">
-        <span>أضفنا الوجبة لسلتك 👍</span>
-    </div>
-
-    <header class="bg-[#14100e]/90 backdrop-blur-md border-b border-[#2e2620] sticky top-0 z-40 shadow-md">
-        
-        <div class="bg-amber-950/80 border-b border-amber-900/40 py-1 text-amber-200 text-[11px] font-bold marquee-container">
-            <div class="marquee-content space-x-8 space-x-reverse">
-                <span>🔥 خصم خاص على الطلبات العائلية</span>
-                <span>•</span>
-                <span>🛵 توصيل سريع لكافة الأماكن والمدن</span>
-                <span>•</span>
-                <span>🥙 أطعم شاورما سورية بالثومية الأصلي</span>
-                <span>•</span>
-                <span>📞 للطلب عبر الهاتف: 01099971599</span>
-            </div>
-        </div>
-
-        <div class="max-w-3xl mx-auto px-4 py-5 text-center relative z-10">
-            <h1 class="text-2xl sm:text-3xl font-black gradient-text glow-title tracking-wide mb-2">
-                مطعم أبو أنس السوري
-            </h1>
-            
-            <div class="text-sm sm:text-base font-bold text-stone-300 h-8 flex items-center justify-center">
-                <span>جاهزين نقدملك </span>
-                <span id="typed-hero" class="typed-text-hero mr-1"></span>
-            </div>
-
-            <div class="mt-3 flex justify-center items-center gap-3 text-xs text-stone-300">
-                <a href="tel:01099971599" class="bg-[#241d17] border border-[#3b2f25] px-3.5 py-1.5 rounded-lg hover:border-amber-600 hover:text-amber-400 active:scale-95 transition-all font-bold flex items-center gap-1">
-                    <span>📞 اتصل بنا: 01099971599</span>
-                </a>
-                <a href="#sec-mashwiyt" class="bg-amber-600/20 border border-amber-500/40 text-amber-300 px-3.5 py-1.5 rounded-lg hover:bg-amber-600 hover:text-white active:scale-95 transition-all font-bold btn-pulse">
-                    🔥 تصفح المنيو
-                </a>
-            </div>
-        </div>
-
-        <div class="flex gap-2 overflow-x-auto px-4 py-2 bg-[#0d0b0a]/80 no-scrollbar border-t border-[#2e2620] text-xs font-bold whitespace-nowrap relative z-10">
-            <a href="#sec-mashwiyt" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🔥 المشويات</a>
-            <a href="#sec-crepe-chicken" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍗 كريب فراخ</a>
-            <a href="#sec-crepe-meat" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥩 كريب لحوم</a>
-            <a href="#sec-syrian" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥙 الساندوتشات</a>
-            <a href="#sec-meals" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍱 الوجبات</a>
-            <a href="#sec-hawawshi" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🫓 الحواوشي</a>
-            <a href="#sec-extras" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🍟 الإضافات</a>
-            <a href="#sec-drinks" class="bg-[#1c1815] text-stone-300 px-3.5 py-1.5 rounded-lg border border-[#2e2620] hover:border-amber-600 hover:text-amber-400 transition-all">🥤 المشروبات</a>
-        </div>
-    </header>
-
-    <main class="max-w-3xl mx-auto px-4 pt-5 space-y-7 relative z-10">
-
-        <div>
-            <input type="text" id="search-input" onkeyup="filterMenu()" placeholder="عن إيه بتدور؟ (شاورما، كريب، كفتة...)" 
-                class="w-full bg-[#181411] text-stone-200 placeholder-stone-500 px-4 py-2.5 rounded-xl border border-[#2e2620] focus:outline-none focus:border-amber-600 text-xs sm:text-sm font-semibold transition-colors shadow-inner">
-        </div>
-
-        <section id="sec-mashwiyt">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مشويات على الفحم</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mashwiyt-container"></div>
-        </section>
-
-        <section id="sec-crepe-chicken">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">كريب الدجاج</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="crepe-chicken-container"></div>
-        </section>
-
-        <section id="sec-crepe-meat">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">كريب اللحوم</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="crepe-meat-container"></div>
-        </section>
-
-        <section id="sec-syrian">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">ساندوتشات سورية</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="syrian-container"></div>
-        </section>
-
-        <section id="sec-meals">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">وجبات وبوكسات</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="meals-container"></div>
-        </section>
-
-        <section id="sec-hawawshi">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">حواوشي بلدي</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="hawawshi-container"></div>
-        </section>
-
-        <section id="sec-extras">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مقبلات وصوصات</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="extras-container"></div>
-        </section>
-
-        <section id="sec-drinks">
-            <h2 class="text-base font-extrabold text-amber-400 border-r-4 border-amber-600 pr-2.5 mb-3">مشروبات</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="drinks-container"></div>
-        </section>
-
-        <footer class="pt-8 pb-4 text-center border-t border-[#2e2620]">
-            <p class="text-xs text-stone-400 mb-4">مطعم أبو أنس السوري - بالهنا والشفا على قلبك 🍽️✨</p>
-            
-            <div class="bg-gradient-to-r from-[#1c1815] via-[#241d17] to-[#1c1815] border border-amber-600/40 rounded-2xl p-4 shadow-2xl max-w-md mx-auto relative overflow-hidden">
-                <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
-                
-                <span class="text-[10px] bg-amber-600/20 text-amber-400 border border-amber-500/30 font-extrabold px-3 py-0.5 rounded-full inline-block mb-2">
-                    🚀 عاجبك المنيو السريع ده؟
-                </span>
-                
-                <h4 class="text-xs sm:text-sm font-black text-stone-100 mb-1 leading-snug">
-                    عندك مطعم أو كافيه وعايز تظبط زباينك بـ منيو يفتح النفس؟ 🔥
-                </h4>
-                
-                <p class="text-[11px] text-stone-400 mb-3 leading-relaxed">
-                    هعملك منيو أونلاين طيارة على الموبايل، يسهل الطلب على العميل ويزود مبيعاتك.. كلمني ونروق على شغلك! 😉
-                </p>
-
-                <div class="flex justify-center items-center gap-2">
-                    <a href="https://api.whatsapp.com/send?phone=201070131431&text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A3%D8%A8%D9%88%20%D8%A3%D9%86%D8%B3%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%86%D9%8A%D9%88%20%D8%B2%D9%8A%D9%87%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl active:scale-95 transition-all flex items-center gap-1.5 shadow-lg">
-                        <span>💬 ابعتلي على الواتساب</span>
-                    </a>
-                    <a href="tel:01070131431" class="bg-[#2e2620] hover:bg-[#3b2f25] text-amber-400 font-bold text-xs px-3 py-2 rounded-xl border border-[#3b2f25] active:scale-95 transition-all">
-                        📞 01070131431
-                    </a>
-                </div>
-
-                <div class="mt-3 pt-2.5 border-t border-[#2e2620]/80 text-[10px] text-stone-400 font-bold">
-                    صنع بحب بواسطة: <span class="text-amber-400 font-black">أحمد عبد الحافظ 💻</span>
-                </div>
-            </div>
-        </footer>
-    </main>
-
-    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-md mx-auto hidden animated-cart-bar">
-        <button onclick="toggleModal(true)" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-2xl flex justify-between items-center transition-all border border-amber-500/30 btn-pulse">
-            <div class="flex items-center gap-2">
-                <span id="floating-cart-count" class="bg-amber-950 text-amber-300 text-xs px-2 py-0.5 rounded-md font-mono">0</span>
-                <span class="text-xs">سلة الطلبات</span>
-            </div>
-            <div class="flex items-center gap-3">
-                <span id="floating-total-price" class="text-sm font-bold">0 ج.م</span>
-                <span class="text-xs bg-amber-800/80 px-2.5 py-1 rounded-lg">إكمال الطلب 👈</span>
-            </div>
-        </button>
-    </div>
-
-    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden justify-center items-end sm:items-center p-0 sm:p-4">
-        <div class="bg-[#181411] border border-[#2e2620] w-full max-w-lg rounded-t-2xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto relative shadow-2xl">
-            
-            <button onclick="toggleModal(false)" class="absolute top-3 left-3 text-stone-400 hover:text-stone-200 bg-[#241d17] rounded-full w-7 h-7 flex items-center justify-center font-bold text-xs">✕</button>
-
-            <div class="flex justify-between items-center border-b border-[#2e2620] pb-2.5">
-                <h3 class="text-sm font-extrabold text-amber-400">مراجعة الطلب واستكمال البيانات</h3>
-                <button onclick="clearCart()" class="text-[11px] text-rose-400 hover:text-rose-300">مسح السلة</button>
-            </div>
-
-            <div id="cart-items-preview" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar border-b border-[#2e2620] pb-2"></div>
-
-            <div class="space-y-2 text-xs">
-                <div>
-                    <label class="block text-stone-400 mb-1 text-[11px]">اسمك الكريم:</label>
-                    <input type="text" id="cust-name" oninput="saveUserData()" placeholder="أدخل اسمك" 
-                        class="w-full bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
-                </div>
-
-                <div>
-                    <label class="block text-stone-400 mb-1 text-[11px]">منطقة التوصيل:</label>
-                    <select id="cust-zone" onchange="updateTotal()" class="w-full bg-[#241d17] text-amber-400 font-bold px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
-                        <option value="25">📍 داخل المدينة (+25 ج.م)</option>
-                        <option value="30">📍 النهضة (+30 ج.م)</option>
-                        <option value="35">📍 ابني بيتك (+35 ج.م)</option>
-                        <option value="50">📍 بني سويف غرب (+50 ج.م)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-stone-400 mb-1 text-[11px]">العنوان بالتفصيل:</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="cust-address" oninput="saveUserData()" placeholder="اسم الشارع، رقم العمارة، الدور..." 
-                            class="flex-1 bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
-                        
-                        <button type="button" onclick="getLocation()" class="bg-[#2e2620] hover:bg-[#3b2f25] text-amber-400 font-extrabold px-3 py-2 rounded-lg text-[11px] border border-[#3b2f25] active:scale-95 transition-all shrink-0 flex items-center gap-1 shadow-sm">
-                            <span>📍 جيب مكاني علطول</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-stone-400 mb-1 text-[11px]">ملاحظات إضافية (اختياري):</label>
-                    <input type="text" id="cust-notes" placeholder="بدون ثومية، زيادة كاتشب، إلخ..." 
-                        class="w-full bg-[#241d17] text-stone-200 placeholder-stone-600 px-3 py-2 rounded-lg border border-[#3b2f25] focus:outline-none focus:border-amber-600 text-xs">
-                </div>
-            </div>
-
-            <div class="space-y-2 pt-1 text-xs">
-                <span class="text-stone-400 block text-[11px]">طريقة الدفع الفضلى:</span>
-                <div class="flex items-center gap-4">
-                    <label class="flex items-center gap-1.5 cursor-pointer text-stone-200">
-                        <input type="radio" name="payment-method" value="كاش عند الاستلام 💵" checked onchange="toggleVodafoneInfo()" class="accent-amber-600">
-                        <span>💵 كاش</span>
-                    </label>
-                    <label class="flex items-center gap-1.5 cursor-pointer text-stone-200">
-                        <input type="radio" name="payment-method" value="فودافون كاش / إنستا باي 📱" onchange="toggleVodafoneInfo()" class="accent-amber-600">
-                        <span>📱 فودافون كاش</span>
-                    </label>
-                </div>
-
-                <div id="voda-info-box" class="hidden bg-[#241d17] border border-amber-900/50 p-2.5 rounded-lg text-stone-300 space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] text-amber-400">رقم التحويل:</span>
-                        <button onclick="copyVodaNumber()" class="bg-amber-700 hover:bg-amber-800 text-white text-[10px] px-2 py-0.5 rounded">نسخ الرقم</button>
-                    </div>
-                    <div id="voda-number" class="text-xs font-bold text-stone-100 font-mono">01099971599</div>
-                    <p class="text-[10px] text-stone-400">يرجى تحويل المبلغ وإرسال السكرين شوت عبر الواتساب فور إرسال الطلب.</p>
-                </div>
-            </div>
-
-            <div class="pt-3 border-t border-[#2e2620] flex justify-between items-center gap-3">
-                <div>
-                    <div class="text-[11px] text-stone-400">
-                        الطلبات: <span id="sub-total">0 ج.م</span> | <span id="shipping-display" class="text-amber-400">+ 25 ج.م توصيل</span>
-                    </div>
-                    <div id="total-price" class="text-base font-extrabold text-emerald-400">25 ج.م</div>
-                </div>
-
-                <button onclick="sendToWhatsApp()" class="btn-warm px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs btn-pulse">
-                    <span>إرسال الطلب للواتساب</span>
-                    <span>💬</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const PHONE_NUMBER = "201099971599";
-
-        const data = {
-            mashwiyt: [
-                { id: 'm1', name: 'ربع فراخ فحم ورك', price: 100, badge: 'الأكثر طلباً', img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm2', name: 'ربع فراخ فحم صدر', price: 110, badge: '', img: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm3', name: 'نصف فراخ فحم', price: 160, badge: 'توصية الشيف', img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm4', name: 'فرخة كاملة', price: 360, badge: '', img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm5', name: 'ربع كفتة', price: 130, badge: '', img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm6', name: 'نصف كفتة', price: 220, badge: '', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm7', name: '1 كيلو كفتة', price: 400, badge: '', img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=300&auto=format&fit=crop&q=80' },
-                { id: 'm8', name: 'وجبة ميكس (ربع فحم + 2 سيخ كفتة)', price: 130, badge: 'ميكس مميز', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&auto=format&fit=crop&q=80' }
-            ],
-            crepeChicken: [
-                { id: 'cf1', name: 'كريب بطاطس', price: 40, badge: '', img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=300&auto=format&fit=crop&q=80' },
-                { id: 'cf2', name: 'شاورما فراخ', price: 85, badge: 'الأكثر طلباً', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=300&auto=format&fit=crop&q=80' },
-                { id: 'cf3', name: 'زنجر', price: 75, badge: '', img: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=300&auto=format&fit=crop&q=80' },
-                { id: 'cf4', name: 'سوبر ابو انس فراخ', price: 110, badge: 'وجبة خاصة', img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=300&auto=format&fit=crop&q=80' }
-            ],
-            crepeMeat: [
-                { id: 'cm1', name: 'برجر لحم', price: 60, badge: '', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&auto=format&fit=crop&q=80' },
-                { id: 'cm2', name: 'سجق', price: 55, badge: '', img: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=300&auto=format&fit=crop&q=80' },
-                { id: 'cm7', name: 'سوبر ابو انس لحوم', price: 110, badge: '', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&auto=format&fit=crop&q=80' }
-            ],
-            syrian: [
-                { id: 's1', name: 'بطاطس سوري', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=300&auto=format&fit=crop&q=80' },
-                { id: 's3', name: 'شاورما فراخ سوري', price: 80, badge: 'مفضل للجميع', img: 'https://images.unsplash.com/photo-1662116765994-1e2238466847?w=300&auto=format&fit=crop&q=80' }
-            ],
-            meals: [
-                { id: 'w1', name: 'شاورما عربي', price: 120, badge: '', img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?w=300&auto=format&fit=crop&q=80' },
-                { id: 'w2', name: 'شاورما عربي دبل', price: 200, badge: 'وجبة مشبعة', img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?w=300&auto=format&fit=crop&q=80' }
-            ],
-            hawawshi: [
-                { id: 'h1', name: 'حواوشي لحم', price: 25, badge: '', img: 'https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=300&auto=format&fit=crop&q=80' },
-                { id: 'h2', name: 'حواوشي مودزريلا', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&auto=format&fit=crop&q=80' }
-            ],
-            extras: [
-                { id: 'e3', name: 'باكيت بطاطس', price: 15, badge: '', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&auto=format&fit=crop&q=80' },
-                { id: 'e4', name: 'علبة ثومية', price: 15, badge: '', img: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=300&auto=format&fit=crop&q=80' }
-            ],
-            drinks: [
-                { id: 'd1', name: 'كانز بيبسي / كوكاكولا', price: 30, badge: '', img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=300&auto=format&fit=crop&q=80' },
-                { id: 'd2', name: 'زجاجة مياه معدنية', price: 10, badge: '', img: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=300&auto=format&fit=crop&q=80' }
-            ]
-        };
-
-        let cart = {};
-
-        function renderItems(items, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            
-            container.innerHTML = items.map(item => `
-                <div class="menu-card-container search-item" data-name="${item.name}">
-                    <div id="card-${item.id}" class="menu-card p-3 flex flex-row items-center gap-3">
-                        <img src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&auto=format&fit=crop&q=80'" alt="${item.name}" class="card-img-3d w-14 h-14 rounded-lg object-cover border border-[#2e2620] shrink-0 shadow-md">
-                        
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="card-title-3d font-bold text-stone-200 text-xs sm:text-sm truncate">${item.name}</h3>
-                                ${item.badge ? `<span class="badge-handcrafted shrink-0">${item.badge}</span>` : ''}
-                            </div>
-                            <span class="inline-block mt-1 text-xs font-bold text-amber-400 card-title-3d">${item.price} ج.م</span>
-                        </div>
-
-                        <div class="card-btn-3d flex items-center gap-1.5 bg-[#12100e] p-1 rounded-lg border border-[#2e2620] shrink-0">
-                            <button onclick="changeQty('${item.id}', -1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-[#241d17] text-stone-300 font-bold hover:bg-[#2e2620] active:scale-95 transition-all text-xs flex items-center justify-center">-</button>
-                            <span id="qty-${item.id}" class="font-bold text-amber-400 w-4 text-center text-xs font-mono">0</span>
-                            <button onclick="changeQty('${item.id}', 1, ${item.price}, '${item.name.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded bg-amber-700 text-white font-bold hover:bg-amber-800 active:scale-95 transition-all text-xs flex items-center justify-center">+</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function initMenu() {
-            renderItems(data.mashwiyt, 'mashwiyt-container');
-            renderItems(data.crepeChicken, 'crepe-chicken-container');
-            renderItems(data.crepeMeat, 'crepe-meat-container');
-            renderItems(data.syrian, 'syrian-container');
-            renderItems(data.meals, 'meals-container');
-            renderItems(data.hawawshi, 'hawawshi-container');
-            renderItems(data.extras, 'extras-container');
-            renderItems(data.drinks, 'drinks-container');
-
-            loadUserData();
-            init3DEffects();
-            initTypewriter();
-            initParticles();
-        }
-
-        function initParticles() {
-            const canvas = document.getElementById('particles-canvas');
-            const ctx = canvas.getContext('2d');
-
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-
-            const particles = [];
-            const particleCount = 35;
-
-            for (let i = 0; i < particleCount; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    radius: Math.random() * 2 + 0.5,
-                    color: Math.random() > 0.5 ? 'rgba(245, 158, 11, ' : 'rgba(217, 119, 6, ',
-                    alpha: Math.random() * 0.5 + 0.2,
-                    speedY: Math.random() * 0.8 + 0.2,
-                    speedX: (Math.random() - 0.5) * 0.4
-                });
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                particles.forEach(p => {
-                    p.y -= p.speedY;
-                    p.x += p.speedX;
-
-                    if (p.y < 0) {
-                        p.y = canvas.height;
-                        p.x = Math.random() * canvas.width;
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color + p.alpha + ')';
-                    ctx.shadowBlur = 8;
-                    ctx.shadowColor = '#d97706';
-                    ctx.fill();
-                });
-
-                requestAnimationFrame(animate);
-            }
-            animate();
-        }
-
-        function initTypewriter() {
-            if (document.getElementById('typed-hero')) {
-                new Typed('#typed-hero', {
-                    strings: [
-                        'أفضل شاورما سوري 🔥',
-                        'مشويات على الفحم 🥩',
-                        'أطعم كريب مقرمش 🍗',
-                        'وجبات وبوكسات عائلية 🍱'
-                    ],
-                    typeSpeed: 40,
-                    backSpeed: 20,
-                    backDelay: 1500,
-                    loop: true,
-                    showCursor: true,
-                    cursorChar: '❚'
-                });
-            }
-        }
-
-        function init3DEffects() {
-            const cursor = document.getElementById('cursor');
-
-            document.addEventListener('mousemove', (e) => {
-                if (cursor) {
-                    cursor.style.left = e.clientX + 'px';
-                    cursor.style.top = e.clientY + 'px';
-                }
-            });
-
-            const cards = document.querySelectorAll('.menu-card');
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    if (window.innerWidth < 768) return;
-
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left; 
-                    const y = e.clientY - rect.top;
-
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-
-                    const rotateX = (((y - centerY) / centerY) * -8).toFixed(2);
-                    const rotateY = (((x - centerX) / centerX) * 8).toFixed(2);
-
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    card.style.transition = 'transform 0.4s ease';
-                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-                });
-
-                card.addEventListener('mouseenter', () => {
-                    card.style.transition = 'none';
-                });
-            });
-        }
-
-        function showToast() {
-            const toast = document.getElementById('toast-notification');
-            if (toast) {
-                toast.classList.remove('hidden');
-                toast.classList.add('flex');
-                setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 1200);
-            }
-        }
-
-        function changeQty(id, delta, price, name) {
-            if (!cart[id]) {
-                if (delta > 0) {
-                    cart[id] = { name: name, price: Number(price), qty: delta };
-                    showToast();
-                }
-            } else {
-                cart[id].qty += delta;
-                if (delta > 0) showToast();
-                if (cart[id].qty <= 0) {
-                    delete cart[id];
-                }
-            }
-
-            const currentQty = cart[id] ? cart[id].qty : 0;
-            const qtyElem = document.getElementById(`qty-${id}`);
-            const cardElem = document.getElementById(`card-${id}`);
-
-            if (qtyElem) qtyElem.innerText = currentQty;
-
-            if (currentQty > 0) {
-                cardElem?.classList.add('active-card');
-            } else {
-                cardElem?.classList.remove('active-card');
-            }
-
-            updateTotal();
-        }
-
-        function removeItemCompletely(id) {
-            if (cart[id]) {
-                delete cart[id];
-                const qtyElem = document.getElementById(`qty-${id}`);
-                const cardElem = document.getElementById(`card-${id}`);
-                if (qtyElem) qtyElem.innerText = 0;
-                cardElem?.classList.remove('active-card');
-                updateTotal();
-            }
-        }
-
-        function clearCart() {
-            for (let id in cart) {
-                const qtyElem = document.getElementById(`qty-${id}`);
-                const cardElem = document.getElementById(`card-${id}`);
-                if (qtyElem) qtyElem.innerText = 0;
-                cardElem?.classList.remove('active-card');
-            }
-            cart = {};
-            updateTotal();
-        }
-
-        function renderCartPreview() {
-            const previewContainer = document.getElementById('cart-items-preview');
-            if (!previewContainer) return;
-
-            let itemsHtml = '';
-            for (let id in cart) {
-                itemsHtml += `
-                    <div class="flex justify-between items-center bg-[#241d17] p-2 rounded-lg text-xs border border-[#3b2f25]">
-                        <span class="text-stone-300 truncate max-w-[140px]">${cart[id].name}</span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-amber-400 font-bold font-mono">${cart[id].qty * cart[id].price} ج.م</span>
-                            <div class="flex items-center gap-1 bg-[#12100e] px-1.5 py-0.5 rounded border border-[#2e2620]">
-                                <button onclick="changeQty('${id}', -1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">-</button>
-                                <span class="text-amber-400 font-bold px-1 text-[11px] font-mono">${cart[id].qty}</span>
-                                <button onclick="changeQty('${id}', 1, ${cart[id].price}, '${cart[id].name.replace(/'/g, "\\'")}')" class="text-stone-400 px-1 font-bold">+</button>
-                            </div>
-                            <button onclick="removeItemCompletely('${id}')" class="text-rose-400 text-xs px-1">✕</button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (itemsHtml === '') {
-                previewContainer.innerHTML = `<p class="text-stone-500 text-center text-xs py-2">السلة فارغة حالياً</p>`;
-            } else {
-                previewContainer.innerHTML = itemsHtml;
-            }
-        }
-
-        function updateTotal() {
-            let subtotal = 0;
-            let totalItemsCount = 0;
-
-            for (let id in cart) {
-                subtotal += cart[id].qty * cart[id].price;
-                totalItemsCount += cart[id].qty;
-            }
-
-            const zoneSelect = document.getElementById('cust-zone');
-            let shippingFee = Number(zoneSelect ? zoneSelect.value : 25);
-            let total = subtotal + (subtotal > 0 ? shippingFee : 0);
-
-            document.getElementById('floating-cart-count').innerText = totalItemsCount;
-            document.getElementById('floating-total-price').innerText = total + " ج.م";
-
-            document.getElementById('sub-total').innerText = subtotal + " ج.م";
-            document.getElementById('shipping-display').innerText = `+ ${shippingFee} ج.م توصيل`;
-            document.getElementById('total-price').innerText = total + " ج.م";
-
-            const floatingBar = document.getElementById('floating-cart-bar');
-            if (totalItemsCount > 0) {
-                floatingBar.classList.remove('hidden');
-            } else {
-                floatingBar.classList.add('hidden');
-                toggleModal(false);
-            }
-
-            renderCartPreview();
-        }
-
-        function toggleModal(show) {
-            const modal = document.getElementById('checkout-modal');
-            if (show) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function filterMenu() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const items = document.querySelectorAll('.search-item');
-            
-            items.forEach(item => {
-                const name = item.getAttribute('data-name').toLowerCase();
-                if (name.includes(query)) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-
-        function toggleVodafoneInfo() {
-            const selectedPm = document.querySelector('input[name="payment-method"]:checked');
-            const vodaBox = document.getElementById('voda-info-box');
-            if (selectedPm && selectedPm.value.includes('فودافون')) {
-                vodaBox.classList.remove('hidden');
-            } else {
-                vodaBox.classList.add('hidden');
-            }
-        }
-
-        function copyVodaNumber() {
-            const num = document.getElementById('voda-number').innerText;
-            navigator.clipboard.writeText(num).then(() => {
-                alert("تم نسخ الرقم: " + num);
-            });
-        }
-
-        function saveUserData() {
-            const name = document.getElementById('cust-name').value;
-            const address = document.getElementById('cust-address').value;
-            localStorage.setItem('abu_anas_cust_name', name);
-            localStorage.setItem('abu_anas_cust_address', address);
-        }
-
-        function loadUserData() {
-            const name = localStorage.getItem('abu_anas_cust_name');
-            const address = localStorage.getItem('abu_anas_cust_address');
-            if (name) document.getElementById('cust-name').value = name;
-            if (address) document.getElementById('cust-address').value = address;
-        }
-
-        function getLocation() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(position => {
-                    const lat = position.coords.latitude;
-                    const lon = position.coords.longitude;
-                    document.getElementById('cust-address').value = `موقعي: http://maps.google.com/?q=${lat},${lon}`;
-                    saveUserData();
-                }, () => {
-                    alert("تعذر تحديد الموقع. يُرجى كتابة العنوان يدويًا.");
-                });
-            } else {
-                alert("خاصية تحديد الموقع غير مدعومة في متصفحك.");
-            }
-        }
-
-        function sendToWhatsApp() {
-            const name = document.getElementById('cust-name').value.trim();
-            const address = document.getElementById('cust-address').value.trim();
-            const notes = document.getElementById('cust-notes').value.trim();
-            const zoneSelect = document.getElementById('cust-zone');
-            const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
-
-            if (!name) {
-                alert("من فضلك أدخل اسمك أولاً.");
-                return;
-            }
-
-            if (Object.keys(cart).length === 0) {
-                alert("السلة فارغة حالياً.");
-                return;
-            }
-
-            const selectedPmElem = document.querySelector('input[name="payment-method"]:checked');
-            const paymentMethod = selectedPmElem ? selectedPmElem.value : 'كاش عند الاستلام 💵';
-
-            let itemsSummary = '';
-            let subtotal = 0;
-            let itemCount = 1;
-
-            for (let id in cart) {
-                let lineTotal = cart[id].qty * cart[id].price;
-                subtotal += lineTotal;
-                itemsSummary += `  *${itemCount}.* ${cart[id].name}\n      ├ العدد: *${cart[id].qty}*\n      └ السعر: *${lineTotal} ج.م*\n\n`;
-                itemCount++;
-            }
-
-            let shippingFee = Number(zoneSelect.value);
-            let grandTotal = subtotal + shippingFee;
-
-            let msg = `🛍️ *طلب جديد - مطعم أبو أنس السوري*\n`;
-            msg += `--------------------------\n\n`;
-            
-            msg += `👤 *بيانات العميل:*\n`;
-            msg += `• *الاسم:* ${name}\n`;
-            msg += `• *المنطقة:* ${zoneText}\n`;
-            msg += `• *العنوان:* ${address || 'لم يتم تحديده'}\n`;
-            if (notes) msg += `• *ملاحظات:* ${notes}\n`;
-            msg += `• *طريقة الدفع:* ${paymentMethod}\n\n`;
-            
-            msg += `--------------------------\n`;
-            msg += `🍽️ *تفاصيل الطلب:*\n\n${itemsSummary}`;
-            msg += `--------------------------\n\n`;
-
-            msg += `📊 *الحساب الإجمالي:*\n`;
-            msg += `• *الطلبات:* ${subtotal} ج.م\n`;
-            msg += `• *التوصيل:* ${shippingFee} ج.م\n`;
-            msg += `💰 *الإجمالي النهائي:* *${grandTotal} ج.م*\n\n`;
-            
-            msg += `أهلاً بكم في مطعم أبو أنس!`;
-
-            const encodedMsg = encodeURIComponent(msg);
-            window.open(`https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${encodedMsg}`, '_blank');
-        }
-    </script>
+<body>
+<div id='intro'><canvas id='ic'></canvas><div class='icc'><div id='ibpm'>40</div><div class='ilb'>BPM</div><h1 id='ittl'>عالم التمريض</h1><div id='isub'>NURSING WORLD</div><div id='itag'>موسوعتك الطبية الذكية</div><div id='iby'>صنع بواسطة Abo Hafz</div></div><div id='iring'></div><div id='iflash'></div><button id='iskip'>تخطي ⏭</button></div>
+<canvas id='bg'></canvas>
+<nav id="nav"></nav>
+<main>
+<header><h1 id='hh'>Nursing World</h1><p>الموسوعة التمريضية | عالم التمريض</p><div class='by'>صنع بواسطة <b>Abo Hafz</b> ✦</div></header>
+<div class='mq'><div>✦ صنع بواسطة Abo Hafz ✦ NURSING WORLD ✦ عالم التمريض ✦ صنع بواسطة Abo Hafz ✦ موسوعتك الطبية الذكية ✦ صنع بواسطة Abo Hafz ✦ NURSING WORLD ✦ عالم التمريض ✦</div></div><div class='hero'><div class='hx'><div class='kick'>⚡ الجيل الجديد من الموسوعات التمريضية</div><div class='big'>تمريض <span id='tw'></span></div><p style='color:var(--mut);margin:0'>أدوية، علامات حيوية، حاسبات سريرية وبروتوكولات في مكان واحد.</p><div class='stats'><div><b>0</b><span>دواء</span></div><div><b>0</b><span>مقاسات كانيولا</span></div><div><b>0</b><span>حاسبات</span></div><div><b>0</b><span>تحليل</span></div></div><div class='ctas'><a href='#drugs'>💊 ابدأ بالأدوية</a><a href='#calc'>🧮 الحاسبات</a><a href='#quiz'>🎯 اختبر نفسك</a></div></div><div class='orb'><div class='core'>🫀</div><div class='orbit'><i style='--a:0'><span>💉</span></i><i style='--a:60'><span>🩺</span></i><i style='--a:120'><span>💊</span></i><i style='--a:180'><span>🧬</span></i><i style='--a:240'><span>🩸</span></i><i style='--a:300'><span>🧪</span></i></div></div></div>
+<div class="mon"><div class="top"><span>مراقب المريض · محاكاة تعليمية · Abo Hafz</span><span id="clk"></span></div>
+<canvas id="cv" width="900" height="150"></canvas>
+<div class="nums"><div class="hr"><span id="mhr">72</span><small>معدل القلب</small></div><div class="sp"><span id="msp">98</span><small>SpO₂ %</small></div><div class="rr"><span id="mrr">16</span><small>التنفس</small></div><div class="bp"><span>110/70</span><small>الضغط</small></div><div class="tp"><span>37.0</span><small>الحرارة °C</small></div></div></div>
+
+<section class="sec on" id="vitals"><h2>العلامات الحيوية</h2>
+<label>الفئة العمرية</label><select id="age"><option value="a">بالغ</option><option value="c">طفل (1–10 سنوات)</option><option value="i">رضيع (أقل من سنة)</option></select>
+<div class="grid" id="vgrid" style="margin-top:12px"></div></section>
+
+<section class="sec" id="injections"><h2>دليل الحقن</h2><div class="wrap"><table><thead><tr><th>النوع</th><th>الزاوية</th><th>الأماكن الشائعة</th><th>أقصى حجم تقريبي</th></tr></thead><tbody>
+<tr><td>عضلي IM</td><td>90°</td><td>الألوية (الربع العلوي الخارجي)، الفخذ الوحشي، الدالية</td><td>1–5 مل حسب العضلة (الدالية ≈ 1 مل)</td></tr>
+<tr><td>تحت الجلد SC</td><td>45°–90°</td><td>البطن، أعلى الذراع، الفخذ</td><td>≈ 1 مل</td></tr>
+<tr><td>داخل الأدمة ID</td><td>5°–15°</td><td>الساعد الأمامي، أعلى الظهر</td><td>≈ 0.1 مل</td></tr>
+<tr><td>وريدي IV</td><td>15°–30° (بالكانيولا)</td><td>أوردة الساعد، ظهر اليد، ثنية المرفق</td><td>حسب الدواء والمحلول</td></tr></tbody></table></div></section>
+
+<section class="sec" id="cannulas"><h2>أطلس الكانولات</h2><div class="wrap"><table><thead><tr><th>القياس</th><th>اللون</th><th>معدل التدفق (مل/د)</th><th>الاستخدام المعتاد</th></tr></thead><tbody id="ctb"></tbody></table></div></section>
+
+<section class="sec" id="meds"><h2>حاسبة الجرعات</h2><div class="card" style="max-width:480px">
+<label>اسم الدواء (للتسجيل فقط)</label><input type="text" id="dn">
+<label>الجرعة الموصوفة (مجم/كجم)</label><input type="number" id="dd" step="any" min="0">
+<label>وزن المريض (كجم)</label><input type="number" id="dw" step="any" min="0">
+<label>تركيز الدواء المتاح (مجم/مل)</label><input type="number" id="dc" step="any" min="0">
+<button class="btn" onclick="calc()">احسب</button><div id="dr"></div></div></section>
+
+<section class="sec" id="quiz"><h2>اختبار المعرفة</h2><div class="card q" id="qb" style="max-width:560px"></div></section>
+
+<section class="sec" id="drugs"><h2>دليل الأدوية</h2><input type="text" id="ds" placeholder="ابحث بالاسم أو التصنيف أو الاستخدام..."><div class="grid" id="dg" style="margin-top:12px"></div></section>
+<section class="sec" id="labs"><h2>القيم المخبرية الطبيعية</h2><div class="wrap"><table><thead><tr><th>التحليل</th><th>المدى المرجعي</th><th>ملاحظة تمريضية</th></tr></thead><tbody id="lt"></tbody></table></div></section>
+<section class="sec" id="calc"><h2>الحاسبات السريرية</h2><div class="grid">
+<div class="card"><h3>مؤشر كتلة الجسم BMI</h3><label>الوزن (كجم)</label><input type="number" id="bw"><label>الطول (سم)</label><input type="number" id="bh"><button class="btn" onclick="bmi()">احسب</button><div id="br"></div></div>
+<div class="card"><h3>معدل نقط المحلول IV</h3><label>الحجم (مل)</label><input type="number" id="ivv"><label>المدة (ساعات)</label><input type="number" id="ivt" step="any"><label>معامل النقطة (نقطة/مل)</label><select id="ivf"><option>10</option><option>15</option><option selected>20</option><option>60</option></select><button class="btn" onclick="drip()">احسب</button><div id="ivr"></div></div>
+<div class="card"><h3>مقياس غيبوبة جلاسكو GCS</h3><label>فتح العين</label><select id="gE"><option value="4">4 تلقائي</option><option value="3">3 للصوت</option><option value="2">2 للألم</option><option value="1">1 لا يوجد</option></select><label>الاستجابة اللفظية</label><select id="gV"><option value="5">5 موجه</option><option value="4">4 مشوش</option><option value="3">3 كلمات غير مناسبة</option><option value="2">2 أصوات</option><option value="1">1 لا يوجد</option></select><label>الاستجابة الحركية</label><select id="gM"><option value="6">6 يطيع الأوامر</option><option value="5">5 يحدد الألم</option><option value="4">4 انسحاب</option><option value="3">3 ثني غير طبيعي</option><option value="2">2 بسط</option><option value="1">1 لا يوجد</option></select><button class="btn" onclick="gcs()">احسب</button><div id="gr"></div></div>
+<div class="card"><h3>متوسط الضغط الشرياني MAP</h3><label>الانقباضي</label><input type="number" id="ms"><label>الانبساطي</label><input type="number" id="md"><button class="btn" onclick="map()">احسب</button><div id="mr2"></div></div>
+<div class="card"><h3>السوائل اليومية (4-2-1)</h3><label>وزن الطفل (كجم)</label><input type="number" id="fk"><button class="btn" onclick="fl()">احسب</button><div id="fr"></div></div></div></section>
+<section class="sec" id="skills"><h2>أساسياتك كممرض</h2><div id="sk"></div></section>
+<div class='foot'>صنع بواسطة <b>Abo Hafz</b> ❤️ · عالم التمريض © 2026</div><p class="warn">المحتوى للأغراض التعليمية فقط ولا يغني عن استشارة الطبيب أو الصيدلي أو بروتوكول مؤسستك.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[["vitals","🫀","العلامات الحيوية"],["injections","💉","الحقن"],["cannulas","🩸","الكانولات"],["drugs","💊","الأدوية"],["labs","🧪","التحاليل"],["calc","🧮","الحاسبات"],["skills","📋","المهارات"],["meds","⚖️","الجرعات"],["quiz","❓","الاختبار"]];
+$("nav").innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</a>`).join("");
+function show(){let h=(location.hash||"#vitals").slice(1);if(!tabs.some(t=>t[0]==h))h="vitals";
+document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==h));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t==h));}
+addEventListener("hashchange",show);show();
+
+const V={
+hr:{n:"معدل ضربات القلب",u:"ض/د",r:{a:[60,100],c:[70,120],i:[100,160]},min:20,max:220,v:72},
+rr:{n:"معدل التنفس",u:"نفس/د",r:{a:[12,20],c:[18,30],i:[30,60]},min:5,max:80,v:16},
+sys:{n:"الضغط الانقباضي",u:"ملم زئبق",r:{a:[90,120],c:[90,110],i:[70,100]},min:40,max:220,v:110},
+dia:{n:"الضغط الانبساطي",u:"ملم زئبق",r:{a:[60,80],c:[55,75],i:[50,65]},min:20,max:140,v:70},
+spo:{n:"تشبع الأكسجين SpO₂",u:"%",r:{a:[95,100],c:[95,100],i:[95,100]},min:70,max:100,v:98},
+tmp:{n:"درجة الحرارة",u:"°م",r:{a:[36.1,37.2],c:[36.1,37.5],i:[36.5,37.5]},min:33,max:42,v:37,step:.1}};
+const g=$("vgrid");
+g.innerHTML=Object.entries(V).map(([k,o])=>`<div class="card"><h3>${o.n}</h3><div class="val"><span>القيمة التجريبية</span><span><span id="${k}n">${o.v}</span> ${o.u}</span></div>
+<input type="range" id="${k}" min="${o.min}" max="${o.max}" step="${o.step||1}" value="${o.v}"><div id="${k}s"></div></div>`).join("");
+function upd(){const a=$("age").value;for(const k in V){const o=V[k],x=+$(k).value,[lo,hi]=o.r[a];$(k+"n").textContent=x;
+let c="ok",t="ضمن المرجع",m="القيمة داخل النطاق المرجعي لهذه الفئة.";
+if(x<lo){c="lo";t="أقل من المرجع";m="القيمة أقل من النطاق؛ أعد القياس وراجع حالة المريض وبلّغ حسب البروتوكول."}
+if(x>hi){c="hi";t="أعلى من المرجع";m="القيمة أعلى من النطاق؛ أعد القياس وراجع حالة المريض وبلّغ حسب البروتوكول."}
+$(k+"s").innerHTML=`<div class="st ${c}"><b>${t}</b><br>${m}<br>المرجع: ${lo}–${hi} ${o.u}<br><small>مقارنة تعليمية وليست تشخيصًا</small></div>`}
+$("mhr").textContent=$("hr").value;$("msp").textContent=$("spo").value;$("mrr").textContent=$("rr").value}
+g.addEventListener("input",upd);$("age").onchange=upd;upd();
+
+$("ctb").innerHTML=[["14G","#f97316",270,"إصابات وجراحات كبرى، نقل كميات كبيرة"],["16G","#9ca3af",180,"جراحة، نقل دم"],["18G","#16a34a",80,"نقل دم، سوائل، أدوية"],["20G","#ec4899",54,"الاستخدام العام الشائع"],["22G","#2563eb",33,"أطفال وكبار السن، أوردة صغيرة"],["24G","#eab308",20,"رضع وأطفال، أوردة هشة"],["26G","#8b5cf6",13,"حديثو الولادة"]].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="dot" style="background:${r[1]}"></span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+
+function calc(){const d=+$("dd").value,w=+$("dw").value,c=+$("dc").value,o=$("dr");
+if(!(d>0&&w>0&&c>0)){o.innerHTML='<div class="st lo">أدخل قيمًا موجبة في كل الحقول.</div>';return}
+const mg=d*w,ml=mg/c;o.innerHTML=`<div class="st ok"><b>${$("dn").value||"الدواء"}</b><br>الجرعة: ${mg.toFixed(2)} مجم<br>الحجم: ${ml.toFixed(2)} مل<br><small>راجع الجرعة مع الصيدلي أو الطبيب قبل الإعطاء.</small></div>`}
+
+const Q=[["أي مقاس كانيولا لونه وردي؟",["18G","20G","22G"],1],["زاوية الحقن العضلي؟",["90°","45°","15°"],0],["المعدل الطبيعي لتنفس البالغ؟",["12–20","30–40","5–8"],0],["أقل SpO₂ طبيعي تقريبًا للبالغ؟",["85%","90%","95%"],2],["الحقن داخل الأدمة تكون بزاوية؟",["90°","5°–15°","60°"],1]];
+let qi=0,sc=0;
+function rq(){const b=$("qb");if(qi>=Q.length){b.innerHTML=`<h3>نتيجتك: ${sc} / ${Q.length}</h3><button onclick="qi=0;sc=0;rq()">إعادة</button>`;return}
+const q=Q[qi];b.innerHTML=`<h3>${qi+1}. ${q[0]}</h3>`+q[1].map((o,i)=>`<button onclick="ans(${i})">${o}</button>`).join("")}
+function ans(i){if(i==Q[qi][2])sc++;qi++;rq()}rq();
+
+const cv=$("cv"),cx=cv.getContext("2d");let ph=0;
+function ecg(t){const p=t%1;return p<.1?Math.sin(p/.1*Math.PI)*.15:p>.2&&p<.24?-.15:p>=.24&&p<.3?Math.sin((p-.24)/.06*Math.PI)*1:p>.3&&p<.34?-.2:p>.5&&p<.65?Math.sin((p-.5)/.15*Math.PI)*.25:0}
+function draw(){const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);const hr=+$("hr").value||72,rr=+$("rr").value||16,sp=+$("spo").value;
+ph+=.016;const cyc=hr/60,rc=rr/60;
+[["#ff5a5a",.25,x=>ecg(x/W*5*cyc*2+ph*cyc*0)],["#35c2ff",.58,null],["#ffd23f",.85,null]].forEach((l,li)=>{cx.beginPath();cx.strokeStyle=l[0];cx.lineWidth=2;
+for(let x=0;x<W;x+=2){const s=x/W*5;let y;
+if(li==0)y=-ecg(s*cyc-ph*cyc)*40;else if(li==1)y=-Math.pow(Math.max(0,Math.sin((s*cyc-ph*cyc)*2*Math.PI)),2)*18*(sp/100);else y=-Math.sin((s*rc-ph*rc)*2*Math.PI)*14;
+const Y=H*l[1]+y;x?cx.lineTo(x,Y):cx.moveTo(x,Y)}cx.stroke()});requestAnimationFrame(draw)}
+const D=[["باراسيتامول","خافض حرارة ومسكن","حمى وألم خفيف","راقب الجرعة اليومية القصوى وخطر سمية الكبد مع الجرعات الزائدة."],["إيبوبروفين","مضاد التهاب غير ستيرويدي","ألم والتهاب وحمى","يُعطى مع الطعام؛ حذر مع قرحة المعدة والكلى والحمل."],["أموكسيسيلين","مضاد حيوي بنسيليني","التهابات بكتيرية","اسأل عن حساسية البنسلين قبل الإعطاء."],["سيفترياكسون","مضاد حيوي سيفالوسبورين","التهابات شديدة","حساسية البنسلين قد تتقاطع؛ لا يُخلط مع محاليل الكالسيوم."],["أوميبرازول","مثبط مضخة البروتون","حموضة وقرحة وارتجاع","يُفضل قبل الأكل بنصف ساعة."],["ميتفورمين","خافض سكر فموي","السكري النوع 2","يُوقف قبل الصبغات الظليلة ويراقب وظائف الكلى."],["إنسولين عادي","هرمون خافض للسكر","السكري وارتفاع السكر الحاد","فحص السكر قبل الجرعة، وراقب أعراض نقص السكر، وتحقق من الجرعة مع ممرض آخر."],["هيبارين","مضاد تخثر","الوقاية وعلاج الجلطات","راقب النزف والصفائح وaPTT حسب البروتوكول."],["وارفارين","مضاد تخثر فموي","الرجفان الأذيني والجلطات","راقب INR، وانتبه لتداخلات الأدوية والأغذية الغنية بفيتامين K."],["فيوروسيميد","مدر للبول","وذمة وفشل قلب","راقب الوزن والبوتاسيوم والضغط والإخراج."],["أملوديبين","حاصر قنوات الكالسيوم","ارتفاع الضغط والذبحة","قد يسبب ورم الكاحلين؛ راقب الضغط."],["سالبيوتامول","موسع قصبات","الربو وانسداد الشعب","قد يسبب رعشة وخفقان؛ راقب معدل القلب."],["مورفين","مسكن أفيوني","ألم شديد","راقب التنفس ومستوى الوعي؛ دواء خاضع للرقابة."],["أدرينالين","ناهض ودواء طوارئ","توقف القلب والحساسية المفرطة","التركيز والطريق يختلفان حسب الحالة؛ التزم ببروتوكول الطوارئ."],["أتروبين","مضاد كولين","بطء القلب وبعض التسمم","قد يسبب جفاف فم وتسارع قلب."],["ديازيبام","مهدئ بنزوديازيبين","تشنجات وقلق","راقب التنفس والوعي؛ خطر الاعتماد."],["أسبرين","مضاد صفائح","الوقاية القلبية والألم","خطر النزف؛ لا يُعطى للأطفال إلا بتوجيه طبي."],["أوندانسيترون","مضاد قيء","غثيان وقيء","قد يطيل فترة QT؛ حذر مع أمراض القلب."],["هيدروكورتيزون","كورتيكوستيرويد","حساسية والتهاب وصدمة","راقب السكر وخطر العدوى."]];
+function rd(){const q=$("ds").value.trim();$("dg").innerHTML=D.filter(d=>d.join(" ").includes(q)).map(d=>`<div class="card"><h3>${d[0]}</h3><span class="tag">${d[1]}</span><p><b>الاستخدام:</b> ${d[2]}</p><p><b>تمريضيًا:</b> ${d[3]}</p></div>`).join("")||'<div class="st lo">لا نتائج.</div>'}
+$("ds").oninput=rd;rd();
+$("lt").innerHTML=[["الهيموجلوبين Hb","ذكور 13.5–17.5 · إناث 12–15.5 جم/ديسيلتر","انخفاضه يعني أنيميا"],["كرات الدم البيضاء WBC","4–11 ألف/ميكرولتر","ارتفاعها قد يدل على عدوى"],["الصفائح","150–450 ألف/ميكرولتر","انخفاضها يزيد خطر النزف"],["الصوديوم Na","135–145 ملي مكافئ/لتر","راقب الوعي والسوائل"],["البوتاسيوم K","3.5–5.0 ملي مكافئ/لتر","الاضطراب يؤثر على نظم القلب"],["الكالسيوم","8.5–10.5 ملجم/ديسيلتر",""],["الكرياتينين","0.6–1.3 ملجم/ديسيلتر","مؤشر وظائف الكلى"],["اليوريا BUN","7–20 ملجم/ديسيلتر","ترتبط بالجفاف والكلى"],["سكر صائم","70–99 ملجم/ديسيلتر",""],["HbA1c","أقل من 5.7%","متوسط السكر لـ 3 شهور"],["INR","0.8–1.2 (علاجي مع وارفارين 2–3 غالبًا)","راقب النزف"],["pH الدم الشرياني","7.35–7.45","غازات الدم"],["PaCO₂","35–45 ملم زئبق","يعكس التهوية"],["HCO₃","22–26 ملي مكافئ/لتر","الجانب الأيضي"],["PaO₂","80–100 ملم زئبق","يعكس الأكسجة"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+const R=(id,h)=>$(id).innerHTML=h;
+function bmi(){const w=+$("bw").value,h=+$("bh").value/100;if(!(w>0&&h>0))return R("br",'<div class="st lo">أدخل الوزن والطول.</div>');const b=w/h/h;R("br",`<div class="res">${b.toFixed(1)} — ${b<18.5?"نحافة":b<25?"طبيعي":b<30?"زيادة وزن":"سمنة"}</div>`)}
+function drip(){const v=+$("ivv").value,t=+$("ivt").value,f=+$("ivf").value;if(!(v>0&&t>0))return R("ivr",'<div class="st lo">أدخل الحجم والمدة.</div>');R("ivr",`<div class="res">${(v/t).toFixed(1)} مل/ساعة<br>${Math.round(v*f/(t*60))} نقطة/دقيقة</div>`)}
+function gcs(){const s=+$("gE").value+ +$("gV").value+ +$("gM").value;R("gr",`<div class="res">${s} / 15 — ${s>=13?"إصابة خفيفة":s>=9?"متوسطة":"شديدة"}</div>`)}
+function map(){const s=+$("ms").value,d=+$("md").value;if(!(s>0&&d>0))return R("mr2",'<div class="st lo">أدخل القيمتين.</div>');const m=(s+2*d)/3;R("mr2",`<div class="res">${m.toFixed(0)} ملم زئبق</div><p>القيمة 65 أو أكثر تكفي غالبًا لتروية الأعضاء.</p>`)}
+function fl(){const k=+$("fk").value;if(!(k>0))return R("fr",'<div class="st lo">أدخل الوزن.</div>');const h=k<=10?k*4:k<=20?40+(k-10)*2:60+(k-20);R("fr",`<div class="res">${h.toFixed(0)} مل/ساعة<br>${(h*24).toFixed(0)} مل/يوم</div>`)}
+const S=[["🧼 نظافة اليدين (5 لحظات)",["قبل ملامسة المريض","قبل الإجراء النظيف أو المعقم","بعد التعرض لسوائل الجسم","بعد ملامسة المريض","بعد ملامسة محيط المريض"]],["❤️ الإنعاش القلبي الرئوي للبالغ",["تأكد من الأمان وفحص الاستجابة","اطلب المساعدة وجهاز الصدمات","ضغطات الصدر بعمق 5–6 سم ومعدل 100–120/د","نسبة 30 ضغطة إلى 2 تنفس","استخدم جهاز AED فور وصوله"]],["💊 حقوق إعطاء الدواء",["المريض الصحيح","الدواء الصحيح","الجرعة الصحيحة","الطريق الصحيح","الوقت الصحيح","التوثيق الصحيح"]],["🛏️ الوقاية من قرح الفراش",["غيّر وضع المريض كل ساعتين","افحص الجلد خصوصًا فوق النتوءات العظمية","حافظ على الجلد نظيفًا وجافًا","استخدم مراتب ضغط مناسبة","شجع التغذية الجيدة"]],["🔤 تقييم ABCDE",["A: مجرى الهواء","B: التنفس","C: الدورة الدموية","D: الوعي والعجز","E: التعرض والفحص الكامل"]],["🩸 وضع الكانيولا",["تحقق من الأمر الطبي وهوية المريض","اغسل يديك وضع القفازات","ضع الرباط واختر الوريد","عقّم الجلد واتركه يجف","أدخل بزاوية 15–30° ثم ثبّت واغسل بالمحلول"]]];
+$("sk").innerHTML=S.map(s=>`<details class="card"><summary>${s[0]}</summary><ol>${s[1].map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("");
+const T=["الإبرة المناسبة للعضل غالبًا أطول من إبرة تحت الجلد.","التوثيق الجيد جزء من الرعاية، فما لم يُكتب لم يحدث.","فحص هوية المريض بأداتين على الأقل قبل أي إجراء.","المعدل الطبيعي للتنفس عند البالغ 12–20 نفس/د.","غسل اليدين أهم وسيلة لمنع العدوى."];
+document.querySelector("header").insertAdjacentHTML("afterend",`<div class="st ok">💡 ${T[new Date().getDate()%T.length]}</div>`);
+(function(){const I=$('intro');
+function go(){document.body.classList.add('go')}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){I.remove();go();return}
+const c=$('ic'),x=c.getContext('2d');let W,H,done=0,b=40;const st=[],t0=performance.now();
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<240;i++)st.push({a:Math.random()*6.28,r:Math.random()*300});
+function loop(now){if(done)return;const t=(now-t0)/1000;x.fillStyle='rgba(5,7,15,.28)';x.fillRect(0,0,W,H);
+const sp=t<2?.6+t*3.5:t<3.2?16:5,hue=t<2?350:t<3.2?280:205;x.lineWidth=2;
+for(const s of st){const px=W/2+Math.cos(s.a)*s.r,py=H/2+Math.sin(s.a)*s.r;s.r+=sp*(s.r/180+.4);const q=s.r+sp*3;x.strokeStyle='hsla('+hue+',100%,65%,.85)';x.beginPath();x.moveTo(px,py);x.lineTo(W/2+Math.cos(s.a)*q,H/2+Math.sin(s.a)*q);x.stroke();if(s.r>Math.max(W,H)*.7){s.r=Math.random()*40;s.a=Math.random()*6.28}}
+if(t<2.1){x.strokeStyle='#ff3b4e';x.lineWidth=3;x.shadowColor='#f33';x.shadowBlur=16;x.beginPath();for(let i=0;i<W;i+=3){const y=H*.82-ecg(i/W*6-t*3)*90*Math.min(1,t*1.5);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.shadowBlur=0}
+requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const bi=setInterval(()=>{b+=Math.ceil((200-b)/10);$('ibpm').textContent=b},60);
+function fin(){if(done)return;done=1;clearInterval(bi);I.classList.add('out');go();setTimeout(()=>I.remove(),950)}
+setTimeout(()=>{clearInterval(bi);$('ibpm').textContent=200;I.classList.add('p2')},2100);
+setTimeout(()=>I.classList.add('p3'),3000);
+setTimeout(fin,5400);
+$('iskip').onclick=fin;
+})();
+(function(){const c=$('bg'),x=c.getContext('2d'),P=[];let w,h;function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<55;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:3+Math.random()*7,k:Math.random()<.35});
+function f(){x.clearRect(0,0,w,h);for(const p of P){p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h;if(p.k){x.fillStyle='rgba(239,68,68,.4)';x.fillRect(p.x-p.r,p.y-1.5,p.r*2,3);x.fillRect(p.x-1.5,p.y-p.r,3,p.r*2)}else{x.fillStyle='rgba(56,130,246,.4)';x.beginPath();x.arc(p.x,p.y,p.r/2,0,6.28);x.fill()}}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle='rgba(120,140,220,'+(.22*(1-d/130))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+requestAnimationFrame(f)}f()})();
+(function(){const d=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');let m=null;try{m=localStorage.getItem('nwt')}catch(e){}
+document.body.insertAdjacentHTML('beforeend',`<button id='th' aria-label='تبديل الوضع'></button><div id='spot'></div>`);
+const th=$('th'),sp=$('spot');const isD=()=>m?m==='dark':mq.matches;
+function ap(){m?d.setAttribute('data-theme',m):d.removeAttribute('data-theme');th.textContent=isD()?'🌙':'☀️';th.title=isD()?'الوضع الداكن':'الوضع الفاتح'}
+th.onclick=()=>{m=isD()?'light':'dark';try{localStorage.setItem('nwt',m)}catch(e){}ap()};mq.onchange=ap;ap();
+let cur=null;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;sp.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const c=e.target.closest?e.target.closest('.card'):null;if(cur&&cur!==c)cur.style.transform='';cur=c;if(c){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.style.transform=`perspective(700px) rotateX(${(.5-py)*10}deg) rotateY(${(px-.5)*10}deg) translateY(-6px)`}});
+const W=['بلا حدود','من المستقبل','بنبض حي','بذكاء خارق','في جيبك'],tw=$('tw');let wi=0,ci=0,dl=0;
+(function t(){const w=W[wi];ci+=dl?-1:1;tw.textContent=w.slice(0,ci);let s=dl?40:90;if(!dl&&ci===w.length){dl=1;s=1400}else if(dl&&ci===0){dl=0;wi=(wi+1)%W.length;s=300}setTimeout(t,s)})();
+const N=[D.length,7,5,document.querySelectorAll('#lt tr').length],nb=document.querySelectorAll('.stats b');
+const w8=setInterval(()=>{if(!document.body.classList.contains('go'))return;clearInterval(w8);const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1500);nb.forEach((b,i)=>b.textContent=Math.round(N[i]*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)},100);
+})();
+(function(){$('nav').insertAdjacentHTML('beforeend',`<div class='nvc'>Abo<br>Hafz</div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id='pulse'><div class='pr'></div><div class='pt'>عالم التمريض</div><div class='ps'>NURSING WORLD</div><div class='pb'>صنع بواسطة Abo Hafz</div></div>`);
+const pu=$('pulse');function pz(){if(document.hidden||$('intro'))return;pu.classList.remove('on');void pu.offsetWidth;pu.classList.add('on')}
+$('hh').onclick=pz;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{pz();setInterval(pz,28000)},14000);
+const tt=['عالم التمريض | Nursing World','صنع بواسطة Abo Hafz 💙','🫀 موسوعتك التمريضية'];let ti=0;setInterval(()=>{document.title=tt[++ti%tt.length]},3500);
+console.log('%cصنع بواسطة Abo Hafz','font:800 22px sans-serif;color:#ef4444');
+})();
+draw();setInterval(()=>$("clk").textContent=new Date().toLocaleTimeString("en-GB"),1000);
+</script>
 </body>
 </html>
